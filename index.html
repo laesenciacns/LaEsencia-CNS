@@ -114,6 +114,12 @@ dialog .x{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;wi
 dialog .cap{text-align:center;margin-top:10px;color:var(--mute)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
 </style>
+<meta name="theme-color" content="#0b0d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="La Esencia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 
@@ -359,5 +365,29 @@ $("#yr").textContent=new Date().getFullYear();
   })();
 </script>
 
+<div id="appbar" style="position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;font-family:system-ui,sans-serif">
+  <button id="appInstall" type="button" style="padding:10px 14px;border-radius:999px;border:1px solid #27e6d6;background:#27e6d6;color:#001;font-weight:700;cursor:pointer">Descargar app</button>
+  <button id="appShare" type="button" style="padding:10px 14px;border-radius:999px;border:1px solid #222a31;background:#14181c;color:#eef3f6;cursor:pointer">Compartir</button>
+</div>
+<script>
+(function () {
+  var deferred = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var bar = document.getElementById('appbar');
+  if (standalone) { bar.style.display = 'none'; }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  document.getElementById('appInstall').addEventListener('click', async function () {
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
+    if (ios) { alert('Para instalar La Esencia en tu iPhone: pulsa Compartir en Safari y elige "Añadir a pantalla de inicio".'); return; }
+    alert('Abre el menú de tu navegador y elige "Instalar app" o "Añadir a la pantalla de inicio".');
+  });
+  document.getElementById('appShare').addEventListener('click', async function () {
+    var data = { title: 'La Esencia · Culture Node Studio', url: location.origin + '/' };
+    try { if (navigator.share) { await navigator.share(data); } else { await navigator.clipboard.writeText(data.url); alert('Enlace copiado'); } } catch (e) {}
+  });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+})();
+</script>
 </body>
 </html>
