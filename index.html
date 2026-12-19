@@ -327,5 +327,36 @@ bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expan
 nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");bg.setAttribute("aria-expanded","false")}});
 $("#yr").textContent=new Date().getFullYear();
 </script>
+
+<!-- LaEsencia CNS: Supabase connection bootstrap.
+     Replace the two placeholders with the project's Project URL and publishable key.
+     Never put a service_role/secret key in browser code. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  window.LE_SUPABASE_CONFIG = {
+    url: "https://qrevkzsqhrhoraodelty.supabase.co",
+    publishableKey: "sb_publishable__EDe3mhTYfdwMeu4P-VZBg_cEf_5xvF"
+  };
+  window.LE_SUPABASE = null;
+  window.LE_SUPABASE_READY = false;
+  (function () {
+    const cfg = window.LE_SUPABASE_CONFIG;
+    const valid = cfg && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cfg.url) &&
+      cfg.publishableKey && !cfg.publishableKey.startsWith("YOUR_");
+    if (!valid) {
+      console.info("LaEsencia CNS: Supabase pendiente de configurar.");
+      return;
+    }
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      console.error("LaEsencia CNS: no se pudo cargar el cliente de Supabase.");
+      return;
+    }
+    window.LE_SUPABASE = window.supabase.createClient(cfg.url, cfg.publishableKey);
+    window.LE_SUPABASE_READY = true;
+    window.dispatchEvent(new CustomEvent("le:supabase-ready", { detail: { client: window.LE_SUPABASE } }));
+    console.info("LaEsencia CNS: cliente Supabase inicializado.");
+  })();
+</script>
+
 </body>
 </html>
