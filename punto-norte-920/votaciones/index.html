@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votaciones · Punto Norte 920</title>
+<meta name="description" content="Votaciones de público de Punto Norte 920 · LaEsencia">
+<meta name="theme-color" content="#0b0d0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PN920 Votaciones">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root { --bg:#0b0d0f; --card:#14181c; --line:#222a31; --text:#eef3f6; --mute:#8a98a3; --aqua:#27e6d6; --cyan:#22c7e8; --off:#0a0c0e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height:100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 16px; }
+  header { padding: 8px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .brand { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  h1 { font-size: 22px; margin: 6px 0 4px; }
+  .meta { color: var(--mute); font-size: 14px; }
+  .status { display:inline-block; margin-top:10px; padding:4px 10px; border-radius:999px; font-size:12px; border:1px solid var(--line); color: var(--mute); }
+  .status.open { color:#001; background:var(--aqua); border-color:var(--aqua); }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 16px; overflow:hidden; margin-bottom: 14px; }
+  .card.off { opacity: .55; filter: grayscale(.6); }
+  .card img { width:100%; display:block; aspect-ratio: 16/9; object-fit: cover; background:#000; }
+  .card .body { padding: 14px; }
+  .card .label { font-weight: 600; font-size: 17px; }
+  .card .hint { color: var(--mute); font-size: 13px; margin-top: 2px; }
+  .scale { display:grid; grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); gap:6px; margin-top:12px; }
+  .scale button, .pick {
+    min-height: 44px; border-radius: 10px; border:1px solid var(--line); background:#0f1316; color:var(--text);
+    font-size: 16px; font-weight: 600; cursor:pointer;
+  }
+  .scale button.on, .pick.on { background: var(--aqua); color:#001; border-color: var(--aqua); }
+  .pick { width:100%; margin-top:12px; }
+  .voted { color: var(--aqua); font-size: 13px; margin-top: 10px; }
+  .field { width:100%; min-height:48px; padding:12px; border-radius:12px; border:1px solid var(--line); background:#0f1316; color:var(--text); font-size:16px; margin: 10px 0; }
+  .btn { width:100%; min-height:48px; border:0; border-radius:12px; background:var(--aqua); color:#001; font-weight:700; font-size:16px; cursor:pointer; }
+  .btn:disabled { opacity:.5; }
+  .err { color:#ff7a7a; font-size:14px; min-height:20px; margin-top:8px; }
+  .progress { color: var(--mute); font-size: 14px; margin: 4px 0 16px; }
+  .panel { background: var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top: 8px; }
+  .menu-wrap { position: absolute; top: 12px; right: 12px; }
+  header { position: relative; }
+  .menu-btn { width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:20px; cursor:pointer; }
+  .menu { position:absolute; right:0; top:50px; min-width:200px; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 12px 30px rgba(0,0,0,.5); z-index:10; }
+  .menu button { display:block; width:100%; text-align:left; padding:14px 16px; background:none; border:0; color:var(--text); font-size:15px; cursor:pointer; }
+  .menu button + button { border-top:1px solid var(--line); }
+  .sheet { position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:flex-end; justify-content:center; z-index:20; }
+  .sheet[hidden] { display:none; }
+  .sheet-box { background:var(--card); width:100%; max-width:560px; border-radius:18px 18px 0 0; padding:20px 18px calc(20px + env(safe-area-inset-bottom)); }
+  .sheet-box h2 { margin:0 0 10px; font-size:18px; }
+  .sheet-box ol { padding-left:20px; line-height:1.6; margin:0 0 10px; }
+  .sheet-box .btn { margin-top:12px; }
+  @media (prefers-reduced-motion: no-preference) { .card { transition: opacity .25s, filter .25s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">LaEsencia · Punto Norte 920</div>
+    <h1 id="title">Votaciones</h1>
+    <div class="meta" id="meta"></div>
+    <span class="status" id="status"></span>
+    <div class="menu-wrap">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menú" aria-expanded="false">☰</button>
+      <div class="menu" id="menu" hidden>
+        <button type="button" id="installBtn">Descargar app</button>
+        <button type="button" id="shareBtn">Compartir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Instrucciones para iPhone (Safari no permite instalar con botón) -->
+  <div class="sheet" id="iosSheet" hidden>
+    <div class="sheet-box">
+      <h2>Añadir a la pantalla de inicio</h2>
+      <ol>
+        <li>Pulsa el botón <strong>Compartir</strong> de Safari (el cuadrado con la flecha).</li>
+        <li>Elige <strong>Añadir a pantalla de inicio</strong>.</li>
+        <li>Pulsa <strong>Añadir</strong>. La app aparecerá en tu pantalla.</li>
+      </ol>
+      <p class="meta">Para recibir avisos en iPhone, abre la app desde el icono de la pantalla de inicio y acepta las notificaciones.</p>
+      <button type="button" class="btn" id="iosClose">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Bienvenida / canje de invitación -->
+  <section id="welcome" hidden>
+    <div class="panel">
+      <h2 style="margin:0 0 6px;font-size:18px">Bienvenido</h2>
+      <p class="meta" style="margin:0 0 10px">Escribe tu nombre de invitado para participar. La invitación solo se puede usar una vez y después tendrás tu pase personal en este móvil.</p>
+      <input id="name" class="field" maxlength="60" placeholder="Tu nombre de invitado" autocomplete="off">
+      <button id="accept" class="btn">Aceptar y entrar</button>
+      <div class="err" id="welcomeErr"></div>
+    </div>
+  </section>
+
+  <!-- Votaciones -->
+  <section id="voting" hidden>
+    <div class="progress" id="progress"></div>
+    <div id="cards"></div>
+    <div class="err" id="voteErr"></div>
+  </section>
+
+  <section id="noPass" hidden>
+    <div class="panel">
+      <p class="meta" style="margin:0">No tienes un pase activo en este dispositivo. Usa el enlace o el QR de invitación que te ha enviado la organización.</p>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  // Solo clave publishable. Nunca service_role en el cliente.
+  var SUPABASE_URL = 'https://qrevkzsqhrhoraodelty.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable__EDe3mhTYfdwMeu4P-VZBg_cEf_5xvF';
+  var EVENT_KEY = 'pn920-votes-pass';
+
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Lectura segura de almacenamiento: puede fallar en modo privado
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  var pass = load(EVENT_KEY);
+  var inviteToken = new URLSearchParams(location.search).get('i');
+
+  // Quitar el token de la URL en cuanto se lee, para no dejarlo en el historial
+  if (inviteToken) history.replaceState(null, '', location.pathname);
+
+  function show(which) {
+    ['welcome', 'voting', 'noPass'].forEach(function (id) { $(id).hidden = id !== which; });
+  }
+
+  function errText(e) {
+    var m = (e && e.message) || '';
+    if (m.indexOf('invitation_used') >= 0) return 'Esta invitación ya se ha utilizado.';
+    if (m.indexOf('invitation_expired') >= 0) return 'Esta invitación ha caducado.';
+    if (m.indexOf('invalid_invitation') >= 0) return 'La invitación no es válida.';
+    if (m.indexOf('invalid_name') >= 0) return 'Escribe un nombre válido (máximo 60 caracteres).';
+    if (m.indexOf('invalid_pass') >= 0) return 'Tu pase ya no es válido. Pide una nueva invitación.';
+    if (m.indexOf('voting_not_open') >= 0) return 'Esta votación no está abierta ahora mismo.';
+    if (m.indexOf('already_voted') >= 0) return 'Ya has votado en esta votación.';
+    if (m.indexOf('invalid_points') >= 0) return 'Puntuación fuera de rango.';
+    return 'Ha ocurrido un error. Inténtalo de nuevo.';
+  }
+
+  function render(state) {
+    $('title').textContent = state.title;
+    $('meta').textContent = 'Hola, ' + state.guest_name;
+    var st = $('status');
+    st.textContent = state.status === 'open' ? 'Votación abierta' : state.status === 'closed' ? 'Votación cerrada' : 'Aún no abierta';
+    st.className = 'status' + (state.status === 'open' ? ' open' : '');
+
+    var opts = state.options || [];
+    var voted = opts.filter(function (o) { return o.voted; }).length;
+    $('progress').textContent = state.vote_mode === 'points'
+      ? 'Has puntuado ' + voted + ' de ' + opts.length + ' opciones'
+      : (voted ? 'Ya has elegido tu opción' : 'Elige tu opción');
+
+    var box = $('cards');
+    box.innerHTML = '';
+    opts.forEach(function (o) {
+      var card = document.createElement('div');
+      card.className = 'card' + (state.status === 'open' ? '' : ' off');
+      if (o.image_url) {
+        var img = document.createElement('img');
+        img.src = o.image_url; img.alt = o.label; img.loading = 'lazy';
+        card.appendChild(img);
+      }
+      var body = document.createElement('div');
+      body.className = 'body';
+      var lab = document.createElement('div');
+      lab.className = 'label'; lab.textContent = o.label;
+      body.appendChild(lab);
+
+      if (state.status !== 'open') {
+        var h = document.createElement('div');
+        h.className = 'hint';
+        h.textContent = state.status === 'closed' ? 'Votación cerrada' : 'Todavía no abierta';
+        body.appendChild(h);
+      } else if (state.vote_mode === 'points') {
+        var scale = document.createElement('div');
+        scale.className = 'scale';
+        for (var p = state.scale_min; p <= state.scale_max; p++) {
+          (function (pts) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.textContent = pts;
+            if (o.my_points === pts) b.className = 'on';
+            b.addEventListener('click', function () { vote(o.id, pts); });
+            scale.appendChild(b);
+          })(p);
+        }
+        body.appendChild(scale);
+      } else {
+        var pick = document.createElement('button');
+        pick.type = 'button';
+        pick.className = 'pick' + (o.voted ? ' on' : '');
+        pick.textContent = o.voted ? 'Tu elección' : 'Elegir esta';
+        pick.disabled = voted > 0 && !o.voted;
+        pick.addEventListener('click', function () { vote(o.id, null); });
+        body.appendChild(pick);
+      }
+      if (state.vote_mode === 'points' && o.voted && state.status === 'open') {
+        var vt = document.createElement('div');
+        vt.className = 'voted'; vt.textContent = 'Tu puntuación: ' + o.my_points;
+        body.appendChild(vt);
+      }
+      card.appendChild(body);
+      box.appendChild(card);
+    });
+    show('voting');
+  }
+
+  async function refresh() {
+    $('voteErr').textContent = '';
+    var r = await sb.rpc('le_voting_state', { p_pass: pass });
+    if (r.error) {
+      if ((r.error.message || '').indexOf('invalid_pass') >= 0) { store(EVENT_KEY, null); pass = null; return start(); }
+      $('voteErr').textContent = errText(r.error); return;
+    }
+    render(r.data);
+  }
+
+  async function vote(optionId, points) {
+    $('voteErr').textContent = '';
+    var r = await sb.rpc('le_voting_cast_vote', { p_pass: pass, p_option: optionId, p_points: points });
+    if (r.error) { $('voteErr').textContent = errText(r.error); }
+    await refresh();
+  }
+
+  $('accept').addEventListener('click', async function () {
+    var name = $('name').value.trim();
+    $('welcomeErr').textContent = '';
+    if (!name) { $('welcomeErr').textContent = 'Escribe tu nombre.'; return; }
+    $('accept').disabled = true;
+    var r = await sb.rpc('le_voting_redeem_invitation', { p_token: inviteToken, p_name: name });
+    $('accept').disabled = false;
+    if (r.error) { $('welcomeErr').textContent = errText(r.error); return; }
+    pass = r.data;
+    store(EVENT_KEY, pass);
+    inviteToken = null;
+    refresh();
+  });
+
+  async function start() {
+    if (inviteToken) { show('welcome'); return; }
+    if (pass) { refresh(); return; }
+    show('noPass');
+  }
+
+  // ---- App instalable: menú, descargar y compartir ----
+  var deferredPrompt = null;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; $('installBtn').textContent = 'App instalada'; });
+
+  $('menuBtn').addEventListener('click', function () {
+    var open = $('menu').hidden;
+    $('menu').hidden = !open;
+    $('menuBtn').setAttribute('aria-expanded', String(open));
+    if (isStandalone) $('installBtn').textContent = 'App instalada';
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.menu-wrap')) { $('menu').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); }
+  });
+
+  $('installBtn').addEventListener('click', async function () {
+    if (isStandalone) return;
+    if (deferredPrompt) {               // Android / Chrome / Edge
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      return;
+    }
+    if (isIOS) { $('iosSheet').hidden = false; return; }  // iPhone: Safari no instala con botón
+    // Otros casos: el navegador no ofrece instalación desde aquí
+    alert('Para instalarla, abre el menú de tu navegador y elige "Instalar app" o "Añadir a la pantalla de inicio".');
+  });
+
+  $('iosClose').addEventListener('click', function () { $('iosSheet').hidden = true; });
+
+  $('shareBtn').addEventListener('click', async function () {
+    var data = { title: 'Votaciones · Punto Norte 920', text: 'Vota en Punto Norte 920', url: location.origin + location.pathname };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(data.url);
+      $('shareBtn').textContent = 'Enlace copiado';
+    } catch (e) { /* cancelado por el usuario */ }
+  });
+
+  // Service worker: la página abre sin conexión; los votos siempre van al servidor
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
