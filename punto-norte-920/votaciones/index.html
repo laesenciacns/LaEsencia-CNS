@@ -57,11 +57,16 @@
   .sheet-box ol { padding-left:20px; line-height:1.6; margin:0 0 10px; }
   .sheet-box .btn { margin-top:12px; }
   @media (prefers-reduced-motion: no-preference) { .card { transition: opacity .25s, filter .25s; } }
+  .hero { margin: -16px -16px 16px; border-bottom: 1px solid var(--line); }
+  .hero-img { display:block; width:100%; max-height: 420px; object-fit: cover; object-position: center top; }
+  .hero .brand, .hero h1, .hero .meta, .hero .status { margin-left: 16px; margin-right: 16px; }
+  .hero .brand { margin-top: 12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="hero">
+    <img class="hero-img" src="cartel-principal.jpg" alt="Punto Norte 920 · 19 de diciembre · La Purga, Parque de San Roque" loading="eager">
     <div class="brand">LaEsencia · Punto Norte 920</div>
     <h1 id="title">Votaciones</h1>
     <div class="meta" id="meta"></div>
