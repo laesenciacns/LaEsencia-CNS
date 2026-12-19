@@ -1,0 +1,20 @@
+LA MEJOR BATALLA · PUNTO NORTE 920
+
+Cambios incluidos:
+- Apartado integrado en el menú de Punto Norte 920: “La mejor batalla”.
+- QR público y botón de administración “ENVIAR AL PÚBLICO”.
+- Pantalla pública con las 6 batallas indicadas y un único voto por dispositivo.
+- Recuento visible desde el panel de administración y cierre de votación.
+
+ACTIVACIÓN NECESARIA (una vez):
+1. Abre el proyecto Supabase ya conectado a la app (URL qrevkzsqhrhoraodelty.supabase.co).
+2. En SQL Editor, abre y ejecuta LA-MEJOR-BATALLA-SUPABASE.sql.
+3. La clave ya está configurada como 12345678. El nombre mostrado para administración es admin.
+4. Publica/actualiza la web con esta carpeta.
+5. En Punto Norte 920 > Menú > La mejor batalla, introduce 12345678 y pulsa Acceder. El nombre de administrador es admin.
+6. Pulsa ENVIAR AL PÚBLICO. El QR dirige a la pantalla de voto.
+
+Nota: la base de datos bloquea votos repetidos por identificador de navegador/dispositivo. No equivale a verificar la identidad real de cada persona; borrar los datos del navegador o usar otro dispositivo puede permitir otro voto.
+
+Acceso configurado para esta instalación: admin / 12345678.
+Nota: es una contraseña sencilla; cámbiala por una más segura si la aplicación se va a usar públicamente de forma continuada.

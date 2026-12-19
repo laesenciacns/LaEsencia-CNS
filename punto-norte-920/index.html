@@ -120,6 +120,7 @@ footer img{width:60px;height:60px;border-radius:6px;object-fit:cover}
 <dialog id="cf" aria-label="Confirmación"><div class="mb"><p id="cft"></p><div class="row"><button class="btn d" id="cfy">Confirmar</button><button class="btn g" id="cfn">Cancelar</button></div></div></dialog>
 <div id="live" role="status" aria-live="polite" style="position:absolute;left:-999px"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 /* ===== Datos estructurados ===== */
 /* Logotipo facilitado para el proyecto (carpeta img/ del sitio) */
@@ -174,7 +175,7 @@ const STL={dc:'Documentado en ficha',ca:'Anunciado en cartel',me:'Publicado por 
 const ORGS=['Tapaiko Battles','Miraelbuenrap','Basta Ya de Gallos','Rey del Rondo','Ayuntamiento de Portugalete'];
 const CATS0=['Batallas de gallos','Batallas de canciones','Quedadas','Conciertos','Showcases','Eventos especiales','Comunidad'];
 const FORMATS=['Individual','Por parejas','Por equipos','Dual 2 contra 2','Exhibición'];
-const SECS=[['inicio','Inicio'],['identidad','Identidad'],['historia','Historia'],['eventos','Eventos'],['competiciones','Competiciones'],['purga','La Purga Infinita'],['participantes','Participantes'],['galeria','Cartelería y galería'],['colaboraciones','Colaboraciones'],['prensa','Prensa y publicaciones'],['votacion','Votación QR'],['archivo','Archivo cronológico'],['fuentes','Fuentes y documentación']];
+const SECS=[['inicio','Inicio'],['identidad','Identidad'],['historia','Historia'],['eventos','Eventos'],['competiciones','Competiciones'],['purga','La Purga Infinita'],['participantes','Participantes'],['galeria','Cartelería y galería'],['colaboraciones','Colaboraciones'],['prensa','Prensa y publicaciones'],['votacion','La mejor batalla'],['archivo','Archivo cronológico'],['fuentes','Fuentes y documentación']];
 
 /* ===== Utilidades ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -201,7 +202,7 @@ function evCard(e){return `<article class="card">${e.poster?img(e.poster,'Cartel
 /* ===== Secciones ===== */
 const V={};
 V.inicio=()=>{const ult=all().slice(-4).reverse();return `<div class="hero"><span data-logo="big"></span><div><h1>PUNTO NORTE 920</h1><p class="lead">Colectivo y proyecto de la cultura del freestyle y las batallas de gallos. Zona de referencia: Portugalete, Bizkaia, País Vasco. @puntonorte920.</p>
-<p>Este expediente reúne lo que consta en fichas, carteles y prensa. Cada dato indica su origen y lo no confirmado se señala como tal.</p><div class="tools"><a class="btn" href="#purga">Ver La Purga</a><a class="btn g" href="#galeria">Galería de carteles</a><a class="btn g" href="#fuentes">Fuentes originales</a><a class="btn g" href="#votacion">Votación QR</a></div></div></div>
+<p>Este expediente reúne lo que consta en fichas, carteles y prensa. Cada dato indica su origen y lo no confirmado se señala como tal.</p><div class="tools"><a class="btn" href="#purga">Ver La Purga</a><a class="btn g" href="#galeria">Galería de carteles</a><a class="btn g" href="#fuentes">Fuentes originales</a><a class="btn g" href="#votacion">La mejor batalla</a></div></div></div>
 <h2>Últimos eventos documentados</h2><div class="grid">${ult.map(evCard).join('')}</div>
 <h2 style="margin-top:36px">Recorrido</h2><ul class="tl">${[['2024','Nacional Punto Norte (21 dic)'],['2025','Copa del Norte II (15 ago)'],['2026','Regionales, Copa del Norte III, colaboraciones en Barakaldo, La Purga (19 dic)']].map(x=>`<li class="k-c"><b>${x[0]}</b> — ${x[1]}</li>`).join('')}</ul>
 <h2>Accesos</h2><div class="grid">${SECS.slice(1).map(s=>`<a class="card" href="#${s[0]}" style="text-decoration:none;color:inherit"><div class="bd"><h3>${s[1]}</h3></div></a>`).join('')}</div>`};
@@ -277,15 +278,30 @@ return `<h1>Colaboraciones</h1><p>Sólo se recoge la relación que consta en eve
 
 V.prensa=()=>`<h1>Prensa y publicaciones</h1><div class="grid">${PRESS.map(p=>`<article class="card"><div class="bd"><span class="dt">${esc(p.m)}</span><h3>${esc(p.t)}</h3><div>${esc(p.d)}</div><div><span class="tag ${p.e=='pe'?'pe':'dc'}">${STL[p.e]}</span></div><p>${esc(p.s)}</p>${ext(p.u,'Leer en el original')}</div></article>`).join('')}</div>`;
 
-V.votacion=()=>{const publicUrl=location.origin+location.pathname+'#votar';return `<h1>Votación QR · acceso del público</h1>
-<p class="lead">El QR puede ser permanente para el acceso al evento. El organizador debe abrir la votación cuando quiera dar paso al público.</p>
-<div class="panel"><h3>Enlace público del evento</h3><p>Este QR dirige a esta misma web, a la pantalla de votación pública. Puedes imprimirlo o mostrarlo en pantalla.</p><div style="display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:center"><div><label style="display:grid;gap:6px">URL pública<input id="qrurl" readonly value="${esc(publicUrl)}"></label><div class="tools" style="margin-top:10px"><button class="btn" id="copyqr">Copiar enlace</button><a class="btn g" href="#votar">Vista del público</a></div></div><img id="qrimg" alt="Código QR de acceso a la votación" width="220" height="220" style="width:100%;max-width:220px;background:#fff;padding:8px;border-radius:8px" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(publicUrl)}"></div></div>
-<div class="panel w"><h3>Estado real de la conexión</h3><p><b>QR generado.</b> La apertura sincronizada, recepción de votos desde otros móviles y resultados en directo todavía necesitan conectar este expediente a un proyecto Supabase y configurar permisos de organizador. No voy a presentar un botón local como si enviara la votación a todo el público.</p></div>
-<h2>Flujo previsto</h2><ol><li>El organizador abre el panel privado.</li><li>Prepara pregunta y opciones.</li><li>Pulsa <b>ENVIAR AL PÚBLICO</b>: Supabase cambia el estado a abierto y todos los móviles actualizan la pantalla en tiempo real.</li><li>El público vota una vez desde su dispositivo.</li><li>El organizador pulsa <b>CERRAR VOTACIÓN</b> y consulta el recuento.</li></ol>
-<h2>Configuración necesaria para activarlo</h2><p>La web necesita la URL del proyecto Supabase y su clave pública (publishable/anon). La clave secreta nunca debe introducirse en el HTML. También hay que crear las tablas, activar Realtime y aplicar políticas RLS para que sólo el organizador pueda abrir/cerrar y el público sólo pueda votar cuando esté abierto.</p>
-<div class="panel"><h3>SQL inicial de referencia</h3><p>Es una base de partida, no se ejecuta automáticamente ni sustituye la configuración de autenticación y RLS de producción.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:6px;font-size:.85rem">create table if not exists public.pn920_polls (\n  id uuid primary key default gen_random_uuid(),\n  event_slug text not null,\n  question text not null,\n  options jsonb not null default '[]'::jsonb,\n  is_open boolean not null default false,\n  created_at timestamptz not null default now()\n);\n\ncreate table if not exists public.pn920_votes (\n  id uuid primary key default gen_random_uuid(),\n  poll_id uuid not null references public.pn920_polls(id) on delete cascade,\n  option_index integer not null,\n  voter_token_hash text not null,\n  created_at timestamptz not null default now(),\n  unique (poll_id, voter_token_hash)\n);\n\nalter table public.pn920_polls enable row level security;\nalter table public.pn920_votes enable row level security;\n\n-- Antes de publicar: crear políticas RLS seguras,\n-- restringir UPDATE de is_open al organizador autenticado,\n-- permitir SELECT público sólo de la encuesta publicada,\n-- INSERT sólo si is_open=true y evitar duplicados.\n-- Activar Realtime para pn920_polls y pn920_votes.</pre></div>
-<div class="panel w"><h3>Importante</h3><p>La clave publicable puede estar en el navegador con RLS correctamente configurado. La clave secreta/service_role no. Para que el sistema sea fiable y no se pueda manipular el recuento, la autorización del organizador y la validación del voto deben hacerse en servidor.</p></div>`};
-V.votar=()=>`<h1>Votación del público</h1><div class="panel w"><h3>La votación todavía no está abierta</h3><p>Cuando la organización active la votación, esta pantalla mostrará la pregunta y las opciones disponibles.</p><p>Si ya te han anunciado que está abierta y sigues viendo este aviso, espera unos segundos y vuelve a cargar la página.</p></div><a class="btn g" href="#inicio">Volver al expediente</a>`;
+V.votacion=()=>{
+const publicUrl=location.origin+location.pathname+'#votar';
+return `<h1>La mejor batalla</h1>
+<p class="lead">Una votación para elegir la mejor de las seis batallas. Cada dispositivo puede emitir un solo voto.</p>
+<div class="panel"><h3>Administración</h3>
+<p>Administrador: <b>admin</b>. Introduce la contraseña para controlar la votación y consultar los resultados.</p>
+<label style="display:grid;gap:6px;max-width:520px">Clave de administrador<input id="pnAdminKey" type="password" autocomplete="current-password" placeholder="Clave configurada en Supabase"></label>
+<div class="tools" style="margin-top:12px"><button class="btn" id="pnAdminLoad">Acceder</button><button class="btn g" id="pnAdminRefresh">Actualizar resultados</button></div>
+<div id="pnAdminMsg" class="meta" role="status" aria-live="polite" style="margin-top:10px"></div>
+<div id="pnAdminStatus" style="margin-top:12px"></div>
+<div id="pnAdminActions" class="tools" style="margin-top:12px" hidden><button class="btn" id="pnSendPublic">ENVIAR AL PÚBLICO</button><button class="btn d" id="pnClosePoll">CERRAR VOTACIÓN</button></div>
+</div>
+<div class="panel"><h3>QR para el público</h3><p>Este es el QR que se muestra o comparte. Al pulsar «Enviar al público», las seis opciones quedan disponibles.</p>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:center">
+<div><label style="display:grid;gap:6px">Enlace público<input id="pnPublicUrl" readonly value="${esc(publicUrl)}"></label><div class="tools" style="margin-top:10px"><button class="btn g" id="pnCopyUrl">Copiar enlace</button><a class="btn g" href="#votar">Ver votación pública</a></div></div>
+<img alt="Código QR para votar" width="190" height="190" style="width:100%;max-width:190px;background:white;padding:8px;border-radius:8px" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(publicUrl)}">
+</div></div>
+<div class="panel"><h3>Resultados</h3><div id="pnResults" class="meta">Accede con la clave de administrador para consultar los votos.</div></div>`;
+};
+V.votar=()=>`<h1>La mejor batalla</h1><p class="lead">Elige la batalla que te ha parecido mejor y confirma tu voto. Solo puedes votar una vez.</p>
+<div id="pnPublicStatus" class="panel"><p>Comprobando si la votación está abierta…</p></div>
+<div id="pnPublicOptions"></div>
+<div id="pnPublicMsg" class="err" role="status" aria-live="polite"></div>
+<div class="tools" style="margin-top:12px"><a class="btn g" href="#inicio">Volver</a></div>`;
 
 let CF={k:''};
 V.archivo=()=>`<h1>Archivo cronológico</h1><p>Líneas con símbolo propio: círculo = competición, rombo = colaboración, cuadrado = evento, punteado = publicación, relleno = material gráfico.</p>
@@ -349,6 +365,35 @@ $('#bp').onclick=()=>save(false);$('#bd').onclick=()=>save(true)}
 
 /* ===== Navegación, modales y accesibilidad ===== */
 let HIST=[],cur='';
+// ===== La mejor batalla · votación pública y administración =====
+const PN_SUPABASE_URL='https://qrevkzsqhrhoraodelty.supabase.co';
+const PN_SUPABASE_KEY='sb_publishable__EDe3mhTYfdwMeu4P-VZBg_cEf_5xvF';
+const PN_BATTLES=['MR. AARON vs IBAN','SEGRELLES vs NACHO SRK','JUL ELC vs KMBRA','USU vs HYTRA','KEVIN MP vs NQP','DEMOR Y MACKRO vs AKAR Y ANDER2K'];
+let PN_SB=null;
+function pnClient(){if(!window.supabase){throw new Error('No se ha podido cargar el servicio de votaciones.');}if(!PN_SB)PN_SB=window.supabase.createClient(PN_SUPABASE_URL,PN_SUPABASE_KEY,{auth:{persistSession:false}});return PN_SB;}
+function pnVoterId(){let v='';try{v=localStorage.getItem('pn920_best_battle_voter')||'';if(!v){v=crypto.randomUUID();localStorage.setItem('pn920_best_battle_voter',v)}}catch(e){v=crypto.randomUUID()}return v;}
+function pnMsg(id,msg){const e=$('#'+id);if(e)e.textContent=msg;}
+function bindPollAdmin(){
+ const keyEl=$('#pnAdminKey'); if(!keyEl)return;
+ const key=()=>keyEl.value.trim();
+ const call=async(action)=>{if(!key()){pnMsg('pnAdminMsg','Introduce la clave de administrador.');return null;}pnMsg('pnAdminMsg','Conectando…');try{const {data,error}=await pnClient().rpc('pn920_best_battle_admin',{p_admin_key:key(),p_action:action});if(error)throw error;return data;}catch(e){pnMsg('pnAdminMsg','No se pudo completar la acción: '+(e.message||'comprueba la configuración de Supabase.'));return null;}};
+ const paint=(d)=>{if(!d)return;$('#pnAdminActions').hidden=false;$('#pnAdminStatus').innerHTML='<b>Estado:</b> '+(d.status==='open'?'Abierta al público':d.status==='closed'?'Cerrada':'Preparada, aún cerrada')+' · <b>Votos:</b> '+(d.total_votes||0);const rows=(d.results||[]).map(x=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(x.label)}</span><b>${Number(x.votes)||0}</b></div>`).join('');$('#pnResults').innerHTML=rows||'Todavía no hay votos.';};
+ $('#pnAdminLoad').onclick=async()=>{const d=await call('state');paint(d);if(d)pnMsg('pnAdminMsg','Panel de administración conectado.');};
+ $('#pnAdminRefresh').onclick=async()=>{const d=await call('results');paint(d);if(d)pnMsg('pnAdminMsg','Resultados actualizados.');};
+ $('#pnSendPublic').onclick=async()=>{const d=await call('open');paint(d);if(d)pnMsg('pnAdminMsg','Votación enviada al público. Ya pueden votar desde el QR.');};
+ $('#pnClosePoll').onclick=async()=>{const d=await call('close');paint(d);if(d)pnMsg('pnAdminMsg','Votación cerrada.');};
+ $('#pnCopyUrl').onclick=async()=>{try{await navigator.clipboard.writeText($('#pnPublicUrl').value);pnMsg('pnAdminMsg','Enlace copiado.');}catch(e){$('#pnPublicUrl').select();pnMsg('pnAdminMsg','Selecciona y copia el enlace.');}};
+}
+async function bindPollPublic(){
+ const status=$('#pnPublicStatus'),options=$('#pnPublicOptions');if(!status||!options)return;
+ let chosen=null,already=false;
+ const refresh=async()=>{try{const {data,error}=await pnClient().rpc('pn920_best_battle_state',{p_voter_id:pnVoterId()});if(error)throw error;already=!!data.already_voted;status.innerHTML=data.status==='open'?'<b>Votación abierta.</b> Elige una de las seis batallas.':data.status==='closed'?'<b>La votación está cerrada.</b> Gracias por participar.':'<b>La votación todavía no está abierta.</b> Espera a que la organización envíe el QR al público.';if(data.status!=='open'||already){options.innerHTML=already?'<div class="panel"><b>Tu voto ya está registrado.</b><p>Gracias por elegir la mejor batalla.</p></div>':'';return;}
+ options.innerHTML='<div class="panel"><div style="display:grid;gap:10px">'+PN_BATTLES.map((b,i)=>`<label style="display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer"><input type="radio" name="pnBattle" value="${i+1}" style="width:auto;min-height:auto"> <b>${i+1}.</b> ${esc(b)}</label>`).join('')+'</div><button class="btn" id="pnAcceptVote" style="margin-top:16px;width:100%">ACEPTAR VOTACIÓN</button></div>';
+ $('#pnAcceptVote').onclick=async()=>{const r=document.querySelector('input[name="pnBattle"]:checked');if(!r){pnMsg('pnPublicMsg','Selecciona una batalla antes de aceptar.');return;}$('#pnAcceptVote').disabled=true;pnMsg('pnPublicMsg','Registrando tu voto…');try{const {data,error}=await pnClient().rpc('pn920_best_battle_vote',{p_voter_id:pnVoterId(),p_option:Number(r.value)});if(error)throw error;if(data&&data.ok){already=true;options.innerHTML='<div class="panel"><b>Voto aceptado.</b><p>Gracias por participar en La mejor batalla de Punto Norte 920.</p></div>';pnMsg('pnPublicMsg','');}else throw new Error(data&&data.error==='already_voted'?'Ya has votado.':'No se ha podido registrar el voto.');}catch(e){pnMsg('pnPublicMsg',e.message||'No se ha podido registrar el voto.');$('#pnAcceptVote').disabled=false;}};
+ }catch(e){status.innerHTML='<b>No se puede conectar con la votación.</b><p>La organización debe terminar la configuración del sistema.</p>';pnMsg('pnPublicMsg',e.message||'Error de conexión.');}};
+ await refresh();
+}
+
 function render(){let h=location.hash.slice(1)||'inicio';const m=h.match(/^(evento|crear)-(.+)$/);const main=$('#main');
 let key=m?m[1]:h;
 if(DIRTY&&key!=='crear'&&!window._ok){const t=h;history.replaceState(null,'','#'+cur);ask('Hay cambios sin guardar. ¿Salir del formulario?',()=>{DIRTY=false;window._ok=1;go(t);window._ok=0});return}
@@ -363,7 +408,7 @@ if(cur!==h&&cur)HIST.push(cur);cur=h;
 $$('#menu a').forEach(a=>a.getAttribute('href')=='#'+(key=='evento'||key=='crear'?'eventos':key)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 logos();window.scrollTo(0,0);main.focus({preventScroll:true});document.title=(SECS.find(s=>s[0]==key)||[0,'Punto Norte 920'])[1]+' · Punto Norte 920';
 ({eventos:bindEv,competiciones:bindComp,participantes:bindPart,archivo:bindArch,crear:bindForm})[key]?.();
-if(key==='votacion'){const b=$('#copyqr');if(b)b.onclick=()=>{const v=$('#qrurl').value;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>live('Enlace copiado')).catch(()=>live('No se pudo copiar automáticamente'));else{$('#qrurl').select();live('Selecciona y copia el enlace')}}}
+if(key==='votacion')bindPollAdmin();if(key==='votar')bindPollPublic();
 $$('[data-del2]').forEach(b=>b.onclick=()=>ask('¿Eliminar este evento? No se puede deshacer.',()=>{USER=USER.filter(x=>x.id!=b.dataset.del2);saveUser();go('eventos')}));
 $('#nav').classList.remove('open');$('#mb').setAttribute('aria-expanded','false')}
 const go=h=>{location.hash=h;if(location.hash.slice(1)==cur)render()};
