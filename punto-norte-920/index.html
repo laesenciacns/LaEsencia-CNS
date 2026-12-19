@@ -372,7 +372,7 @@ let HIST=[],cur='';
 // ===== La mejor batalla · votación pública y administración =====
 const PN_SUPABASE_URL='https://qrevkzsqhrhoraodelty.supabase.co';
 const PN_SUPABASE_KEY='sb_publishable__EDe3mhTYfdwMeu4P-VZBg_cEf_5xvF';
-const PN_BATTLES=['MR. AARON vs IBAN','SEGRELLES vs NACHO SRK','JUL ELC vs KMBRA','USU vs HYTRA','KEVIN MP vs NQP','DEMOR Y MACKRO vs AKAR Y ANDER2K'];
+const PN_BATTLES=['USU vs HYTRA','AKAR Y ANDER2K vs DEMOR Y MACKRO','NQP vs KEVIN MP','JUL ELC vs KMBRA','SEGRELLES vs NACHO SRK','MR. AARON vs IBAN'];
 let PN_SB=null;
 function pnClient(){if(!window.supabase){throw new Error('No se ha podido cargar el servicio de votaciones.');}if(!PN_SB)PN_SB=window.supabase.createClient(PN_SUPABASE_URL,PN_SUPABASE_KEY,{auth:{persistSession:false}});return PN_SB;}
 function pnVoterId(){let v='';try{v=localStorage.getItem('pn920_best_battle_voter')||'';if(!v){v=crypto.randomUUID();localStorage.setItem('pn920_best_battle_voter',v)}}catch(e){v=crypto.randomUUID()}return v;}
