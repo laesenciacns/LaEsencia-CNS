@@ -1,0 +1,75 @@
+STUDIO v0.8
+===========
+
+Continuación acumulativa del ZIP real STUDIO v0.7. Se mantiene la
+arquitectura modular, los 11 editores y un único motor compartido en
+STUDIO/motor/core.js. No se han añadido dependencias externas.
+
+CAMBIOS IMPLEMENTADOS EN v0.8
+-----------------------------
+1. Objetos vectoriales persistentes
+- Rectángulos, elipses y líneas vectoriales, separados del dibujo raster.
+- Las curvas Bézier creadas en v0.7 ahora se guardan como trazados vectoriales
+  en lugar de rasterizarse al confirmar.
+- Los objetos conservan geometría, contorno, relleno, grosor y opacidad.
+- Los objetos vectoriales se incluyen en la composición, exportación PNG,
+  guardado local, recuperación y estados de deshacer/rehacer.
+
+2. Selección y edición vectorial
+- Herramienta para seleccionar y desplazar objetos vectoriales.
+- Herramienta de edición de nodos Bézier.
+- Se pueden mover anclas y manejadores de entrada/salida.
+- Se puede activar el relleno de formas y elegir su color.
+- Acciones para duplicar y eliminar el objeto vectorial seleccionado.
+
+3. Capas
+- Duplicar una capa conserva ahora sus objetos vectoriales, máscara,
+  visibilidad, opacidad, modo de fusión, bloqueo alfa y pertenencia a grupo.
+
+4. Compatibilidad
+- Los proyectos nuevos se identifican como studio-project-v08.
+- El lector mantiene valores por defecto para proyectos anteriores que no
+  contengan el nuevo campo vectors.
+- Los 11 editores incorporan las herramientas desde el motor común.
+
+LIMITACIONES Y FUNCIONES QUE SIGUEN PENDIENTES
+---------------------------------------------
+- Transformación vectorial directa: escalar, rotar, deformar, perspectiva,
+  transformar varios objetos y ajustar el pivote.
+- Transformación de perspectiva y deformación libre por malla para contenido
+  raster y vectorial.
+- Controles independientes avanzados de contorno y relleno, degradados
+  vectoriales, estilos, trazos discontinuos y perfiles de grosor.
+- Edición de segmentos, conversión de nodos suaves/angulares y control
+  independiente de manejadores Bézier con simetría/continuidad configurable.
+- Herramientas de selección poligonal, lazo, selección por color y múltiples
+  selecciones persistentes.
+- Grupos jerárquicos reales con selección, composición y transformación
+  conjunta. La agrupación existente sigue siendo metadato de capa.
+- Máscaras con filtros, degradados, suavizado de borde y operaciones
+  avanzadas no destructivas.
+- Portapapeles persistente entre sesiones y biblioteca compartida con
+  sincronización entre dispositivos.
+- Mejoras de rendimiento para documentos y lienzos grandes.
+- Herramientas profesionales específicas para cada uno de los 11 editores.
+- Pruebas manuales completas en navegador de escritorio y dispositivo
+  táctil, incluidas pruebas prolongadas de undo/redo y proyectos grandes.
+
+PRUEBAS REALIZADAS
+------------------
+- Comprobación sintáctica del motor con Node.js.
+- Verificación de las 11 páginas HTML y de la referencia al motor común.
+- Verificación de unicidad de IDs dentro de cada página.
+- Verificación de que las herramientas vectoriales se incorporan desde el
+  motor compartido y no duplican lógica entre páginas.
+- Comprobación de integridad del ZIP.
+
+No se declara certificación de interacción visual/táctil: las pruebas se
+han limitado a sintaxis, estructura y consistencia estática del paquete.
+
+PRUEBA MANUAL RECOMENDADA
+-------------------------
+En cada editor, crear y seleccionar rectángulos, elipses y líneas vectoriales;
+crear una Bézier, mover anclas y manejadores; probar relleno, duplicación y
+eliminación; guardar/abrir; deshacer/rehacer; duplicar una capa con vectores;
+y comprobar exportación PNG y edición táctil.
