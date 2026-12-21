@@ -86,12 +86,12 @@ window.StudioCore = (() => {
       if($('fillMerged')?.checked)sc.drawImage(art,0,0);else sc.drawImage(layer.canvas,0,0);
       const img=sc.getImageData(0,0,w,h),d=img.data,idx=(y*w+x)*4,target=[d[idx],d[idx+1],d[idx+2],d[idx+3]];
       const hex=$('color').value,rgb=[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
-      const alpha=Math.round(255*(+$('opacity').value/100)),tol=+$('fillTolerance').value;
+      const alpha=Math.round(255*(+$('opacity').value/100)),tol=+($('fillTolerance')?.value??32);
       const out=layer.canvas.getContext('2d').getImageData(0,0,w,h),od=out.data;
       const allowed=(px,py)=>!selection||(px>=selection.x&&py>=selection.y&&px<selection.x+selection.w&&py<selection.y+selection.h);
       const match=n=>Math.abs(d[n]-target[0])<=tol&&Math.abs(d[n+1]-target[1])<=tol&&Math.abs(d[n+2]-target[2])<=tol&&Math.abs(d[n+3]-target[3])<=tol;
       const paint=n=>{od[n]=rgb[0];od[n+1]=rgb[1];od[n+2]=rgb[2];od[n+3]=alpha};
-      if($('fillContiguous')?.checked){
+      if($('fillContiguous')?.checked??true){
         const seen=new Uint8Array(w*h),stack=[x+y*w];
         while(stack.length){const q=stack.pop();if(q<0||q>=w*h||seen[q])continue;seen[q]=1;const px=q%w,py=(q/w)|0;if(!allowed(px,py))continue;const n=q*4;if(!match(n))continue;paint(n);if(px)stack.push(q-1);if(px<w-1)stack.push(q+1);if(py)stack.push(q-w);if(py<h-1)stack.push(q+w)}
       }else{
@@ -140,7 +140,6 @@ window.StudioCore = (() => {
     $('export').onclick=()=>{const out=document.createElement('canvas');out.width=art.width;out.height=art.height;const c=out.getContext('2d');c.drawImage(art,0,0);let a=document.createElement('a');a.download=cfg.file+'.png';a.href=out.toDataURL('image/png');a.click()};
     $('import').onclick=()=>$('file').click();
     $('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let im=new Image();im.onload=()=>{snapshot();let c=current().canvas.getContext('2d'),s=Math.min(art.width/im.width,art.height/im.height),w=im.width*s,h=im.height*s;c.drawImage(im,(art.width-w)/2,(art.height-h)/2,w,h);composite();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
-    $('color').oninput=()=>document.documentElement.style.setProperty('--accent',$('color').value);
     $('size').oninput=()=>$('sizeval').textContent=$('size').value;
     $('opacity').oninput=()=>$('opval').textContent=$('opacity').value+'%';
     $('save').onclick=()=>{try{localStorage.setItem('studio-'+cfg.file,JSON.stringify({schema:'studio-project-v10',version:10,w:art.width,h:art.height,layers:state(),selection}));$('message').textContent='Proyecto guardado en este dispositivo'}catch(e){$('message').textContent='No se pudo guardar en el almacenamiento local'}};

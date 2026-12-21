@@ -21,7 +21,7 @@ $('#downloadTop')?.addEventListener('click',()=>$ ('#export')?.click());
 $('#saveTop')?.addEventListener('click',()=>$ ('#save')?.click());
 $('#loadTop')?.addEventListener('click',()=>$ ('#load')?.click());
 $('#closeProject')?.addEventListener('click',()=>location.href='../index.html');
-$('#closeMenu')?.addEventListener('click',()=>location.href='../index.html');
+$('#closeMenu')?.addEventListener('click',()=>menu.hidden=true);
 $('#newAction')?.addEventListener('click',()=>{const w=prompt('Anchura del documento (px)','1200'),h=prompt('Altura del documento (px)','1600');if(w&&h&&+w>0&&+h>0)location.href=location.pathname+`?width=${+w}&height=${+h}`});
 $('#saveAsAction')?.addEventListener('click',()=>{const n=prompt('Nombre del proyecto',names[editor]||editor);if(!n)return;localStorage.setItem('studio-name-'+editor,n);$('#save')?.click();const raw=localStorage.getItem('studio-'+editor);if(raw){const p=JSON.parse(raw);p.meta={...(p.meta||{}),name:n};localStorage.setItem('studio-'+editor,JSON.stringify(p));}});
 $('#profileAction')?.addEventListener('click',()=>alert('Perfil local de STUDIO: la gestión de cuentas no está incluida en esta versión.'));
