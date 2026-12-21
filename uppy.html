@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UPPY · La Esencia</title><meta name="theme-color" content="#0b0710">
+<meta name="description" content="Perfil de UPPY en La Esencia · Culture Node Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0b0710;--fg:#f4f1f8;--mut:#9a93a6;--pur:#8b3dff;--line:#2a2133;--card:#150f1d}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit}:focus-visible{outline:3px solid var(--pur);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;z-index:5;background:rgba(11,7,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--mut);font-size:.9rem}.top b{font-family:"Permanent Marker",Impact,sans-serif;font-weight:400;font-size:1.3rem}
+.hero{max-width:760px;margin:0 auto;padding:16px 16px 0}.hero img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.hero p{margin:12px 2px 0;color:var(--mut);font-size:.9rem}
+.mos{max-width:1100px;margin:18px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense;gap:8px}
+@media(min-width:760px){.mos{grid-template-columns:repeat(4,1fr);gap:10px}}
+.mos button{all:unset;cursor:zoom-in;display:block;aspect-ratio:1/1;background:var(--card);border-radius:8px;overflow:hidden}
+.mos button.big{grid-column:span 2;grid-row:span 2}.mos button.tall{grid-row:span 2;aspect-ratio:auto}
+.mos img{display:block;width:100%;height:100%;object-fit:cover}
+.empty{max-width:760px;margin:18px auto 0;padding:22px 16px;color:var(--mut);text-align:center;border:1px dashed var(--line);border-radius:10px}
+.more{max-width:1100px;margin:34px auto 0;padding:0 16px 40px}.more h2{font-family:"Permanent Marker",Impact,sans-serif;font-weight:400;font-size:1.4rem;margin:0 0 12px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(min-width:760px){.strip{grid-template-columns:repeat(7,1fr)}}
+.strip a{position:relative;display:block;aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.strip span{position:absolute;inset:auto 0 0;padding:14px 6px 6px;font-size:.75rem;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+dialog{border:0;background:rgba(5,3,8,.96);color:var(--fg);width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;padding:0}
+dialog::backdrop{background:#000}dialog img{position:absolute;inset:48px 0;margin:auto;max-width:100%;max-height:calc(100% - 96px);object-fit:contain}
+dialog button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+.x{top:10px;right:10px}.pv{left:8px;top:50%}.nx{right:8px;top:50%}.pos{position:absolute;bottom:14px;width:100%;text-align:center;color:var(--mut);font-size:.85rem}
+</style></head><body>
+<div class="top"><a href="index.html">← La Esencia</a><b>UPPY</b></div>
+<section class="hero"><img src="Img/slot-uppy.webp" alt="UPPY"><p id="cnt"></p></section>
+<main><div class="mos" id="mos"></div><p class="empty" id="empty" hidden>Las fotos de UPPY llegan pronto.</p></main>
+<nav class="more" aria-label="Más perfiles"><h2>Más perfiles</h2><div class="strip"><a href="esencia.html" aria-label="La Esencia"><img src="Img/slot-esencia.webp" alt="" loading="lazy"><span>La Esencia</span></a><a href="obe.html" aria-label="OBE"><img src="Img/slot-obe.webp" alt="" loading="lazy"><span>OBE</span></a><a href="mdmai.html" aria-label="MDMAI"><img src="Img/slot-mdmai.webp" alt="" loading="lazy"><span>MDMAI</span></a><a href="sinte.html" aria-label="SINTE"><img src="Img/slot-sinte.webp" alt="" loading="lazy"><span>SINTE</span></a><a href="ceinos.html" aria-label="CEINOS"><img src="Img/slot-ceinos.webp" alt="" loading="lazy"><span>CEINOS</span></a><a href="abk-noas.html" aria-label="ABK × NOAS"><img src="Img/slot-abk-noas.webp" alt="" loading="lazy"><span>ABK × NOAS</span></a><a href="andy.html" aria-label="ANDY"><img src="Img/slot-andy.webp" alt="" loading="lazy"><span>ANDY</span></a></div></nav>
+<dialog id="lb"><button class="x" id="lx" aria-label="Cerrar">✕</button><button class="pv" id="lp" aria-label="Anterior">‹</button><img id="li" alt=""><button class="nx" id="ln" aria-label="Siguiente">›</button><div class="pos" id="lc"></div></dialog>
+<script>
+/* Fotos de UPPY: sube las imágenes a fotos/UPPY/ y añade aquí el nombre del archivo. */
+const CARPETA="fotos/UPPY/";
+const FOTOS=["IMG_5394.jpg"];
+(function(){
+ var m=document.getElementById('mos'),n=FOTOS.length,i=0,d=document.getElementById('lb'),li=document.getElementById('li'),lc=document.getElementById('lc');
+ document.getElementById('cnt').textContent=n?n+(n==1?' foto':' fotos'):'';
+ if(!n){document.getElementById('empty').hidden=false;return;}
+ FOTOS.forEach(function(f,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver foto '+(k+1));
+  if(n>3&&k%7==0)b.className='big';else if(n>3&&k%5==3)b.className='tall';
+  var im=new Image();im.src=CARPETA+f;im.alt='UPPY '+(k+1);im.loading='lazy';b.appendChild(im);b.onclick=function(){show(k);d.showModal();};m.appendChild(b);});
+ function show(k){i=(k+n)%n;li.src=CARPETA+FOTOS[i];lc.textContent=(i+1)+' / '+n;}
+ document.getElementById('lx').onclick=function(){d.close();};
+ document.getElementById('lp').onclick=function(){show(i-1);};document.getElementById('ln').onclick=function(){show(i+1);};
+ d.addEventListener('keydown',function(e){if(e.key=='ArrowLeft')show(i-1);if(e.key=='ArrowRight')show(i+1);});
+ d.addEventListener('click',function(e){if(e.target===d)d.close();});
+})();
+</script></body></html>
