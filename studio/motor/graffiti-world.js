@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const panes=[...document.querySelectorAll('.gw-tabs button')];
-panes.forEach(b=>b.addEventListener('click',()=>{panes.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.gw-pane').forEach(p=>p.hidden=p.id!=='pane-'+b.dataset.pane)}));
+panes.forEach(b=>b.addEventListener('click',()=>{panes.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.gw-pane').forEach(p=>p.hidden=p.id!=='pane-'+b.dataset.pane);if(b.dataset.pane==='world')refresh();if(b.dataset.pane==='camera')renderCameras()}));
 $('gwSaveGraffiti').onclick=()=>{$('save').click();localStorage.setItem('gw-last-graffiti',localStorage.getItem('studio-graffiti-world')||'');$('message').textContent='Graffiti guardado como proyecto independiente.'};
 $('gwExportGraffiti').onclick=()=>{$('art').toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='graffiti-world.png';a.click();URL.revokeObjectURL(a.href)},'image/png')};
 $('gwSaveGraffiti').addEventListener('click',()=>{try{localStorage.setItem('gw-graffiti-image',$('art').toDataURL('image/png'))}catch{}});
