@@ -1,75 +1,271 @@
-STUDIO v0.8
-===========
+STUDIO v1.1 — ENTORNO UNIVERSAL
+================================
 
-Continuación acumulativa del ZIP real STUDIO v0.7. Se mantiene la
-arquitectura modular, los 11 editores y un único motor compartido en
-STUDIO/motor/core.js. No se han añadido dependencias externas.
+BASE Y CONSERVACIÓN
+-------------------
+Actualización realizada sobre STUDIO v1.0 recibido. Se conservan los 11
+editores, motor/core.js, motor/specialized.js, y sus herramientas existentes.
+No se han sustituido los editores de cómics/cromos ni sus extensiones por
+simulaciones. Los motores gráficos siguen siendo compartidos.
 
-CAMBIOS IMPLEMENTADOS EN v0.8
------------------------------
-1. Objetos vectoriales persistentes
-- Rectángulos, elipses y líneas vectoriales, separados del dibujo raster.
-- Las curvas Bézier creadas en v0.7 ahora se guardan como trazados vectoriales
-  en lugar de rasterizarse al confirmar.
-- Los objetos conservan geometría, contorno, relleno, grosor y opacidad.
-- Los objetos vectoriales se incluyen en la composición, exportación PNG,
-  guardado local, recuperación y estados de deshacer/rehacer.
+CAMBIOS DE ESTA ENTREGA
+-----------------------
+1. Entorno común responsive
+- Barra superior fija en los editores con menú, deshacer, rehacer, descargar e
+  inicio.
+- Menú con Perfil, Nuevo, Abrir, Guardar, Guardar como, Guardar como plantilla,
+  Ajustes/Herramientas y Cerrar.
+- Zona central expandida con controles de zoom visual (alejar, acercar y 100%).
+- Barra inferior fija y desplazable horizontalmente con las herramientas
+  originales del motor.
+- Panel de propiedades/capas desplegable para recuperar espacio de lienzo.
+- Adaptación CSS a pantallas estrechas y áreas seguras de dispositivos móviles.
 
-2. Selección y edición vectorial
-- Herramienta para seleccionar y desplazar objetos vectoriales.
-- Herramienta de edición de nodos Bézier.
-- Se pueden mover anclas y manejadores de entrada/salida.
-- Se puede activar el relleno de formas y elegir su color.
-- Acciones para duplicar y eliminar el objeto vectorial seleccionado.
+2. Configuración de herramientas por editor
+- Activación/desactivación de herramientas desde Ajustes → Herramientas.
+- Preferencias almacenadas separadamente por identificador de editor.
+- Restauración de configuración predeterminada.
+- Las preferencias no se comparten entre Cómics, Cromos y el resto de editores.
 
-3. Capas
-- Duplicar una capa conserva ahora sus objetos vectoriales, máscara,
-  visibilidad, opacidad, modo de fusión, bloqueo alfa y pertenencia a grupo.
+3. Inicio
+- Accesos CREAR, MIS PROYECTOS y PLANTILLAS.
+- Acceso a los 11 editores existentes.
+- Formatos rápidos: cuadrado, vertical, Stories/Shorts, YouTube horizontal y A4.
+- Entrada de dimensiones personalizadas que abre el editor editorial con el
+  tamaño en píxeles indicado.
 
-4. Compatibilidad
-- Los proyectos nuevos se identifican como studio-project-v08.
-- El lector mantiene valores por defecto para proyectos anteriores que no
-  contengan el nuevo campo vectors.
-- Los 11 editores incorporan las herramientas desde el motor común.
+4. Proyectos
+- Se mantiene el guardado original de cada editor y su compatibilidad de datos.
+- Al guardar desde el entorno se registra metadato de nombre, editor, fecha y
+  dimensiones en el índice local.
+- Mis proyectos permite abrir, renombrar, duplicar y eliminar proyectos que
+  hayan sido registrados por esta interfaz.
+- Guardar como conserva el nombre en los metadatos del proyecto.
+- Guardar como plantilla registra una referencia local al editor y nombre.
 
-LIMITACIONES Y FUNCIONES QUE SIGUEN PENDIENTES
----------------------------------------------
-- Transformación vectorial directa: escalar, rotar, deformar, perspectiva,
-  transformar varios objetos y ajustar el pivote.
-- Transformación de perspectiva y deformación libre por malla para contenido
-  raster y vectorial.
-- Controles independientes avanzados de contorno y relleno, degradados
-  vectoriales, estilos, trazos discontinuos y perfiles de grosor.
-- Edición de segmentos, conversión de nodos suaves/angulares y control
-  independiente de manejadores Bézier con simetría/continuidad configurable.
-- Herramientas de selección poligonal, lazo, selección por color y múltiples
-  selecciones persistentes.
-- Grupos jerárquicos reales con selección, composición y transformación
-  conjunta. La agrupación existente sigue siendo metadato de capa.
-- Máscaras con filtros, degradados, suavizado de borde y operaciones
-  avanzadas no destructivas.
-- Portapapeles persistente entre sesiones y biblioteca compartida con
-  sincronización entre dispositivos.
-- Mejoras de rendimiento para documentos y lienzos grandes.
-- Herramientas profesionales específicas para cada uno de los 11 editores.
-- Pruebas manuales completas en navegador de escritorio y dispositivo
-  táctil, incluidas pruebas prolongadas de undo/redo y proyectos grandes.
+5. Conservación de funciones
+- Se mantienen core.js y specialized.js originales, incluidas las funciones
+  especializadas existentes de cómics y cromos.
+- Los botones originales de guardar, abrir, exportar, historial, importación,
+  selección, capas y herramientas siguen conectados al motor.
 
 PRUEBAS REALIZADAS
 ------------------
-- Comprobación sintáctica del motor con Node.js.
-- Verificación de las 11 páginas HTML y de la referencia al motor común.
-- Verificación de unicidad de IDs dentro de cada página.
-- Verificación de que las herramientas vectoriales se incorporan desde el
-  motor compartido y no duplican lógica entre páginas.
-- Comprobación de integridad del ZIP.
+- node --check ejecutado sobre los cuatro archivos JavaScript: correcto.
+- Comprobación estática de las referencias de scripts de los 12 HTML: sin
+  referencias locales ausentes.
+- Comprobación de estructura de controles comunes en los 11 editores: correcta.
+- Se intentó una comprobación headless de Chromium; el proceso excedió el
+  tiempo disponible. No se declara como prueba de navegador superada.
+- No se han realizado pruebas táctiles físicas en iOS/Android ni pruebas
+  manuales completas de todos los flujos.
 
-No se declara certificación de interacción visual/táctil: las pruebas se
-han limitado a sintaxis, estructura y consistencia estática del paquete.
+LIMITACIONES REALES
+-------------------
+- Perfil no dispone de sistema de cuentas; el acceso informa de esa limitación.
+- La biblioteca de plantillas no es una biblioteca visual completa. Guardar
+  como plantilla registra una referencia local; no crea una galería de
+  miniaturas ni copia/gestiona un catálogo de recursos.
+- Mis proyectos se basa en localStorage del navegador y en los guardados por
+  editor existentes. No es almacenamiento en nube ni sincronización entre
+  dispositivos. Los proyectos guardados antes de esta interfaz pueden no tener
+  metadatos y por ello no aparecer automáticamente en el índice.
+- Guardar como cambia el nombre de metadatos, no crea un segundo documento
+  independiente ni un nuevo identificador de proyecto.
+- El tamaño personalizado se pasa en píxeles al editor editorial al iniciar.
+  No implementa conversión real mm/cm/DPI, sangrado, márgenes de impresión ni
+  redimensionado no destructivo de un documento abierto.
+- El zoom actual modifica la visualización CSS, no el sistema de coordenadas
+  del motor ni implementa desplazamiento/paneo avanzado.
+- La configuración permite activar/desactivar herramientas existentes; el
+  reordenamiento y la organización de herramientas en categorías editables no
+  están implementados en esta entrega.
+- Los editores que en v1.0 eran espacios base siguen teniendo las capacidades
+  que ya tenían; no se han convertido en editores profesionales de vídeo, 3D,
+  animación o fotografía avanzada.
+- Selección múltiple/handles avanzados y demás pendientes especializados
+  descritos en PROMPT_CONTINUACION.txt no se declaran terminados.
 
-PRUEBA MANUAL RECOMENDADA
--------------------------
-En cada editor, crear y seleccionar rectángulos, elipses y líneas vectoriales;
-crear una Bézier, mover anclas y manejadores; probar relleno, duplicación y
-eliminación; guardar/abrir; deshacer/rehacer; duplicar una capa con vectores;
-y comprobar exportación PNG y edición táctil.
+ALMACENAMIENTO Y USO
+-------------------
+Abrir index.html desde un servidor estático local o de desarrollo es lo más
+fiable. Los proyectos se almacenan en localStorage del navegador. Antes de
+limpiar datos del navegador, exporta o conserva los proyectos por separado.
+
+Archivos principales:
+- index.html: inicio.
+- motor/core.js: motor gráfico compartido original.
+- motor/specialized.js: extensiones originales de cómics y cromos.
+- motor/universal.js: interfaz común, preferencias y metadatos de proyecto.
+- motor/home.js: inicio y gestión local de proyectos/plantillas.
+- studio.css: estilos compartidos y responsive.
+- editores/: los 11 espacios de edición.
+
+
+GRAFFITI WORLD — INCORPORACIÓN v1.2
+----------------------------------
+Se incorpora el acceso GRAFFITI WORLD desde CREAR y un módulo dedicado en
+editores/graffiti-world.html. No se han reemplazado ni eliminado los 11
+editores existentes ni sus motores.
+
+FUNCIONES OPERATIVAS AÑADIDAS
+- GRAFFITI LAB utiliza motor/core.js y el sistema común de capas, historial,
+  herramientas, guardado y exportación PNG del editor universal.
+- Guardado del proyecto de graffiti en localStorage del navegador y copia PNG
+  reutilizable. El proyecto conserva capas a través del formato del motor.
+- REAL WORLD contiene categorías y filtros de biblioteca. No se incluyen vídeos
+  porque no se ha proporcionado un catálogo real con licencias y validación.
+  La biblioteca aparece vacía; no inventa clips ni declara superficies
+  compatibles.
+- 3D WORLD permite crear, seleccionar, dimensionar, mover la vista y eliminar
+  geometrías básicas (edificios, muros y calle). Guarda y exporta la escena JSON.
+- CAMERA STUDIO permite crear cámaras virtuales asociadas a la misma escena,
+  revisar perspectivas y exportar sus datos de cámara y escena.
+- El mundo y las cámaras se guardan localmente y pueden recuperarse.
+
+LIMITACIONES REALES DE GRAFFITI WORLD
+- El visor de mundo es un prototipo geométrico con proyección de perspectiva
+  implementado en Canvas 2D; no es un motor 3D de producción/WebGL ni ofrece
+  mallas complejas, materiales PBR o iluminación física.
+- No hay conexión a un servicio de IA para reconstruir mundos desde dibujos.
+- No hay clips de vídeo reales incluidos ni un pipeline de ingesta/validación
+  audiovisual.
+- No se ha implementado composición sobre vídeo, detección de superficies,
+  tracking planar/3D, oclusiones ni estimación de iluminación.
+- El graffiti aún no se proyecta como textura sobre superficies del mundo 3D.
+- Las cámaras guardan parámetros y permiten previsualizar perspectivas; no
+  existe renderizador de secuencias ni exportación de vídeo multicámara.
+- Los formatos de escena/cámara se exportan como JSON. No se exportan modelos
+  3D estándar ni secuencias audiovisuales.
+- El guardado depende del almacenamiento local del navegador y no sincroniza
+  dispositivos.
+
+PRUEBAS DE ESTA ENTREGA
+- node --check correcto en motor/graffiti-world.js, motor/core.js,
+  motor/universal.js y motor/home.js.
+- Comprobación estática de estructura del módulo y referencias de scripts.
+- No se declara superada una prueba de navegador, Safari iOS, Android,
+  seguimiento de vídeo, generación IA ni renderizado 3D profesional.
+
+
+======================================================================
+GRAFFITI WORLD — REVISIÓN Y ACTUALIZACIÓN 2026-12-21
+======================================================================
+
+BASE INSPECCIONADA
+- Se ha trabajado sobre el ZIP recibido, sin reconstruir STUDIO.
+- Se conservan los 11 editores, motor/core.js, motor/universal.js y
+  motor/specialized.js. GRAFFITI LAB continúa inicializando el motor común.
+- La página GRAFFITI WORLD identifica ahora su configuración como
+  "graffiti-world" para evitar compartir preferencias de herramientas con
+  el editor 3D genérico.
+
+CAMBIOS REALIZADOS
+- REAL WORLD: se mantiene el catálogo vacío cuando no hay clips validados.
+  Se añade apertura y reproducción local de un vídeo elegido por el usuario.
+  El vídeo local no se incorpora al catálogo, no se sube a ningún servidor y
+  no dispone de tracking ni composición.
+- CAMERA STUDIO: los parámetros de posición X/Y/Z, yaw, pitch, FOV,
+  duración, velocidad y nombre son editables y se guardan en el proyecto.
+  Se añade una vista previa animada que interpola entre las cámaras. Es una
+  previsualización Canvas, no un render de vídeo.
+- Guardado de mundo: el paquete local incluye escena, cámaras, cámara activa
+  y, si está guardado en el navegador, el PNG del graffiti.
+- Se conserva el exportador JSON de escena/cámaras y el exportador PNG del
+  lienzo de graffiti.
+- Se corrige el identificador de editor para preferencias independientes.
+
+PRUEBAS EJECUTADAS
+- Inspección del contenido del ZIP y de los 21 archivos incluidos.
+- Comprobación sintáctica con Node.js: motor/graffiti-world.js,
+  motor/universal.js y motor/core.js (`node --check`).
+- No se ha ejecutado una prueba real de navegador ni se ha probado en iOS,
+  Android o escritorio. No se afirma compatibilidad verificada.
+- No se ha podido probar reproducción de un vídeo concreto porque el ZIP no
+  contiene clips de prueba.
+
+LIMITACIONES REALES
+- El visor 3D actual es una proyección geométrica dibujada en Canvas; no es un
+  motor 3D WebGL con mallas, UV, materiales PBR o iluminación física.
+- No hay servicio de generación 3D por IA ni credenciales/API configuradas.
+- No hay biblioteca de vídeos reales ni miniaturas validadas.
+- No hay homografía, tracking temporal, detección de esquinas, oclusiones ni
+  compositor de graffiti sobre vídeo.
+- No hay proyección de texturas de graffiti sobre geometría 3D.
+- La vista previa multicámara no genera ni exporta un vídeo final.
+- No hay exportación de modelos 3D (GLB/GLTF/OBJ) ni render de vídeo.
+- El guardado existente es local al navegador (localStorage); no es una
+  persistencia sincronizada ni un sistema de proyectos portable completo.
+- No se ha incorporado ninguna API de terceros ni se han inventado recursos.
+
+Para continuar, consultar PROMPT_CONTINUACION.txt. Las tareas pendientes deben
+implementarse y probarse antes de marcarlas como terminadas.
+
+
+MEJORAS ADICIONALES — GRAFFITI WORLD
+-----------------------------------
+- 3D WORLD: duplicación del objeto seleccionado, giro incremental de 15 grados,
+  edición numérica de posición X/Z y aplicación/retirada del PNG de GRAFFITI LAB
+  sobre la cara frontal de edificios y muros. La imagen se dibuja sobre dos
+  triángulos proyectados para aproximar la perspectiva de la cara visible.
+- La asociación del graffiti se conserva como propiedad del objeto en el
+  guardado del mundo. El paquete JSON exportado incluye la imagen PNG en data
+  URL para que el archivo sea autocontenido (puede ser grande).
+- REAL WORLD: el vídeo local muestra dimensiones y duración reales después de
+  cargar metadatos. Sigue siendo una previsualización local; no se integra con
+  el compositor ni se almacena en el proyecto.
+
+LÍMITES DE ESTAS MEJORAS
+- La proyección de graffiti es una textura 2D aproximada sobre una cara frontal
+  dibujada en Canvas 2D; no es una textura UV de una malla WebGL, no envuelve
+  geometría ni resuelve oclusiones, iluminación o perspectiva temporal.
+- La rotación de objetos se aplica alrededor del centro del objeto en el plano
+  X/Z. No equivale a un editor de mallas ni a rotación libre 3D.
+- No se ha añadido tracking, homografía de vídeo, IA 3D ni render de vídeo.
+
+ITERACIÓN 21-12-2026 — MOTOR WEBGL
+---------------------------------
+- Se incorpora motor de escena Three.js r160.1 en `motor/gw-three.js`.
+- 3D WORLD representa edificios, muros y calles mediante mallas WebGL con
+  perspectiva, buffer de profundidad, iluminación y sombras.
+- CAMERA STUDIO observa la misma escena 3D compartida desde cámaras distintas.
+- La selección del objeto en el visor 3D utiliza raycasting. La interacción
+  táctil de arrastre sigue controlando la órbita de la cámara.
+- El PNG exportado desde GRAFFITI LAB se aplica como textura transparente
+  sobre una malla frontal vinculada al objeto. Aún no hay pintura sobre
+  cualquier cara arbitraria, UV editor, decal conformado ni máscaras.
+- Three.js se carga desde jsDelivr (`three@0.160.1`). Es necesario disponer de
+  conexión a internet para activar WebGL. Si la dependencia o WebGL fallan,
+  se muestra el visor Canvas de compatibilidad y se informa del fallback.
+
+PRUEBAS DE ESTA ITERACIÓN
+- `node --check` completado para `motor/gw-three.js` y `motor/graffiti-world.js`.
+- `node --check` completado para `motor/core.js` y `motor/universal.js`.
+- Inspección estática de referencias de canvas, carga de scripts y selectores.
+- Se intentó abrir Chromium headless con WebGL/SwiftShader; el proceso no pudo
+  inicializar el backend gráfico disponible en este contenedor y agotó el
+  tiempo. No se ha verificado visualmente el render WebGL en navegador real.
+- No se ha probado en iPhone/iOS, Android ni escritorio físico.
+
+LIMITACIONES QUE SIGUEN ABIERTAS
+- El motor 3D es funcional a nivel de implementación WebGL, pero depende de
+  CDN; falta empaquetar Three.js localmente para uso sin red y validar en
+  navegadores reales.
+- El editor de transformaciones aún no ofrece gizmos ni movimiento/rotación/
+  escala libres en los tres ejes. Persiste la interfaz de ajustes X/Z y tamaño.
+- La textura de graffiti se coloca en la cara frontal; falta selección de cara,
+  UV mapping editable, decals generales y parámetros de material por graffiti.
+- No hay biblioteca de modelos urbanos, vehículos, personajes o activos 3D.
+- No hay generación 3D por IA, compositor de vídeo, homografía, tracking,
+  catálogo audiovisual validado, render de vídeo ni exportación GLB/GLTF/OBJ.
+- Los proyectos continúan guardándose en localStorage; falta paquete portable
+  con manifiesto y recursos vinculados, sincronización y migraciones completas.
+
+
+INTEGRACIÓN EN LA ESENCIA CNS
+=============================
+- STUDIO está integrado en la ruta /studio/ del proyecto La Esencia.
+- Se conserva el acceso existente desde la portada principal: studio/index.html.
+- Se añade un enlace de retorno a ../index.html desde el inicio de STUDIO.
+- Los archivos ajenos a /studio/ se mantienen desde el ZIP anfitrión recibido.
+- Three.js se carga desde CDN en GRAFFITI WORLD; necesita conexión a Internet.

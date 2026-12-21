@@ -1,0 +1,134 @@
+PROMPT DE CONTINUACIÓN — STUDIO / GRAFFITI WORLD
+Estado de referencia: iteración WebGL del 21-12-2026. Trabajar sobre el ZIP completo
+STUDIO_GRAFFITI_WORLD_ACTUALIZADO.zip que acompaña a este prompt.
+
+REGLAS INNEGOCIABLES
+- Continuar sobre el proyecto real recibido. No reconstruir STUDIO desde cero.
+- No eliminar editores, proyectos, recursos ni funcionalidades operativas.
+- No duplicar motor/core.js ni sustituirlo por otro motor.
+- Inspeccionar archivos, dependencias, flujos y formatos antes de editar.
+- No reemplazar funcionalidades reales por pantallas, botones o simulaciones.
+- Probar cada cambio y documentar exactamente qué se probó.
+- Mantener compatibilidad móvil/escritorio; no afirmar pruebas físicas no hechas.
+- No inventar vídeos, licencias, modelos 3D, resultados IA ni tracking.
+
+ESTADO REAL DE ESTA VERSIÓN
+- Se conservan los 11 editores originales y los motores compartidos.
+- GRAFFITI LAB continúa usando motor/core.js, con las herramientas y capas
+  que realmente expone ese motor; exporta el lienzo a PNG.
+- REAL WORLD tiene categorías y filtros, catálogo vacío si no hay clips
+  validados, y reproducción de un vídeo local seleccionado por el usuario.
+  Tras cargar metadatos muestra resolución y duración. No compone ni trackea.
+- 3D WORLD incorpora `motor/gw-three.js` con Three.js r160.1 y WebGL: mallas
+  reales para edificios, muros y calles, perspectiva, profundidad, iluminación
+  y sombras. La selección usa raycasting. El motor se carga desde jsDelivr y
+  requiere conexión; si falla, queda visible el visor Canvas de compatibilidad.
+- CAMERA STUDIO utiliza la misma escena 3D compartida desde distintas cámaras.
+- El PNG de GRAFFITI LAB se aplica como textura transparente sobre una malla
+  frontal asociada al objeto. Aún no hay UV editor, decals en cualquier cara
+  ni materiales configurables por graffiti.
+- El guardado local conserva objetos, cámaras, cámara activa y PNG. El JSON
+  exportado incluye esos datos y el PNG como data URL, por lo que puede ser
+  grande. No incluye vídeo local ni archivos externos.
+- CAMERA STUDIO permite editar parámetros y previsualizar una interpolación
+  entre cámaras. La previsualización no es render final ni genera vídeo.
+- No se ha conectado proveedor de IA, servicio de tracking, catálogo externo
+  ni motor 3D de producción. No hay credenciales de servicios configuradas.
+
+PRIORIDAD 1 — CONSOLIDAR Y COMPLETAR MOTOR 3D
+1. Empaquetar Three.js r160.1 localmente (o fijar una estrategia offline) y
+   retirar la dependencia obligatoria de CDN sin romper el fallback Canvas.
+2. Probar WebGL en Safari iOS, Chrome Android y Chrome/Firefox/Safari escritorio;
+   medir GPU, memoria, resize, context loss y recuperación.
+3. Mantener `motor/core.js` intacto para el editor 2D universal; el adaptador
+   específico 3D permanece en `motor/gw-three.js`.
+4. Añadir gizmos y transformaciones move/rotate/scale en los tres ejes,
+   selección robusta, jerarquía, duplicación y borrado con IDs estables.
+5. Añadir fachadas, calles, callejones, plazas, muros, persianas, carteles,
+   vehículos, mobiliario y personajes como activos 3D reutilizables.
+6. Mantener todas las cámaras vinculadas a la misma escena y validar que las
+   ediciones se reflejan de forma consistente en cada vista.
+7. Implementar migración de proyectos JSON previos y probarla con archivos reales.
+
+PRIORIDAD 2 — GRAFFITI 3D
+8. Sustituir la textura frontal provisional por selección de caras y texturas UV
+   o decals conformados sobre geometría real.
+9. Mantener el graffiti anclado al objeto al mover/rotar la cámara y el objeto.
+10. Guardar referencia al diseño fuente, textura, cara/superficie, escala,
+    rotación, posición, máscara y material.
+11. Crear ida y vuelta GRAFFITI LAB ↔ 3D WORLD preservando capas/transparencia
+    cuando el formato lo permita; documentar cuándo se aplana a PNG.
+
+PRIORIDAD 3 — REAL WORLD, COMPOSITOR Y TRACKING
+12. No poblar catálogo hasta tener vídeos con procedencia y derechos de uso
+    verificados. Añadir ingesta con IDs persistentes, hashes, miniaturas,
+    duración, resolución, FPS, orientación, códec, licencia y etiquetas.
+13. Implementar biblioteca con favoritos, búsqueda, filtros, fichas de
+    superficie y referencias compartidas; evitar duplicados físicos.
+14. Crear compositor real de vídeo y graffiti con homografía, deformación,
+    color, saturación, contraste, brillo, opacidad, textura, desgaste, sombras,
+    reflejos, nitidez y máscaras.
+15. Evaluar e integrar tracking temporal real (OpenCV.js u otra tecnología
+    probada): puntos/esquinas, movimiento, escala, rotación, perspectiva,
+    oclusión, pérdida/reacquisición, confianza y corrección manual.
+16. Distinguir homografía estática de tracking temporal. Persistir puntos,
+    trayectoria, confianza por fotograma y correcciones.
+17. Previsualizar con calidad adaptativa y exportar vídeo compuesto mediante
+    pipeline real; validar sincronía, audio, fotogramas y códecs.
+
+PRIORIDAD 4 — GRAFFITI LAB
+18. Auditar y probar las herramientas existentes en motor/core.js antes de
+    añadir otras. Completar spray, rotulador, lápiz, pinceles, borrador, texto,
+    letras, tags, wildstyle, throw-ups, personajes, rellenos, contornos,
+    degradados, sombras, brillos y texturas donde falten.
+19. Guardar diseños independientes con ID estable, capas, orden, visibilidad,
+    opacidad, nombres e historial. Implementar abrir/duplicar/renombrar.
+20. Establecer API de activos para transferir diseños a REAL WORLD y 3D WORLD.
+
+PRIORIDAD 5 — IA 3D
+21. Definir proveedor real de generación 3D desde dibujo. Documentar API,
+    autenticación, costes, límites, privacidad, formatos, licencias y fallos.
+22. Si faltan credenciales, crear adaptador configurable y guía de conexión;
+    no simular resultados ni mostrar modelos inventados como generados.
+23. Interpretar dibujos de referencia para distribución, arquitectura,
+    edificios, calles, proporciones y posiciones. Validar coherencia espacial.
+
+PRIORIDAD 6 — CAMERA STUDIO
+24. Completar posición, altura, orientación, FOV, zoom, foco, punto de interés,
+    velocidad, duración y curvas de movimiento.
+25. Añadir timeline, keyframes, cortes, transiciones, pistas y reproducción
+    sincronizada. Persistir recorridos y configuración.
+26. Renderizar tomas desde la misma escena 3D y exportar vídeo solo cuando
+    exista pipeline de render probado. Separar preview de render final.
+
+PRIORIDAD 7 — BIBLIOTECA, PROYECTOS Y EXPORTACIÓN
+27. Biblioteca central de vídeos, superficies, modelos, texturas, materiales,
+    graffitis, cámaras y proyectos: IDs, búsqueda, filtros, favoritos,
+    duplicación lógica, referencias compartidas e integridad.
+28. Persistencia portable de escenario, vídeos referenciados, superficies,
+    graffitis/capas, transformaciones, tracking, materiales, cámaras, timeline
+    y render. Crear manifiesto, hashes, migraciones y validación de recursos.
+29. Exportar PNG transparente, composiciones, vídeo, escenas y modelos GLB/
+    GLTF/OBJ únicamente cuando cada pipeline esté implementado y probado.
+
+PRIORIDAD 8 — RENDIMIENTO Y PRUEBAS
+30. Optimizar carga progresiva, memoria, texturas, decodificación de vídeo,
+    resolución de preview y calidad adaptativa.
+31. Probar Safari iOS, Chrome Android y escritorio en dispositivos disponibles.
+32. Añadir pruebas para guardado/recuperación, biblioteca, importación,
+    errores de medios, capas, transformaciones, geometría, cámaras, tracking
+    y exportación. Incluir pruebas de migración de proyectos previos.
+33. Auditar teclado, accesibilidad, controles táctiles, objetivos táctiles,
+    estados de carga/error y responsive.
+34. Registrar entorno, pasos, resultados y fallos. No declarar pruebas que no
+    se hayan ejecutado realmente.
+
+ENTREGA DE CADA ITERACIÓN
+- ZIP completo actualizado con todo el proyecto y sus recursos.
+- LEEME con inventario, dependencias, instalación, pruebas y límites reales.
+- CHANGELOG con cambios concretos.
+- Este PROMPT_CONTINUACION.txt actualizado con las tareas que sigan pendientes.
+- No marcar una función como terminada por tener una pantalla o botón.
+- No afirmar que hay vídeo, IA, tracking, modelos o render si no existe una
+  implementación funcional y una prueba verificable. WebGL está implementado,
+  pero falta validación visual en navegadores/dispositivos reales.
