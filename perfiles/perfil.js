@@ -23,17 +23,18 @@ const vista={
   ${extra[rol]()}
   ${h('Destacado',lista(d.destacados))}${h('Galería',gal(p.galeria))}${h('Publicaciones',lista(d.publicaciones))}${h('Colaboraciones',lista(p.colaboraciones))}
   ${h('Redes',p.redes.length?p.redes.map(x=>`<a href="${e(x.url)}">${e(x.nombre)}</a>`).join(' '):vacio)}
-  <p><a href="studio/editores/perfil.html?rol=${rol}&p=${id}">Editar en STUDIO</a></p>
-  ${p.original?`<p><a href="${p.original}">Ver la página clásica</a></p>`:''}`,
+  <p><a href="studio/editores/perfil.html?rol=${rol}&p=${id}">Editar en STUDIO</a></p>`,
  caraacara:()=>`<h2>Cara a cara</h2><select id="rival"><option value="">Elige rival</option>${Object.keys(P).filter(i=>i!=id&&P[i].roles[rol]).map(i=>`<option value="${i}">${P[i].nombre}</option>`).join('')}</select><div id="duelo"></div>`,
  musica:()=>h('Mi música',vids(d.videos||p.videos)),reproductor:()=>h('Reproductor',vids(d.videos||p.videos)),
  biografia:()=>h('Biografía',d.biografia?`<p>${e(d.biografia)}</p>`:vacio),
  graffiti:()=>h('Graffiti',gal(d.obras||p.galeria)),bocetos:()=>h('Bocetos',gal(d.bocetos)),tags:()=>h('Tags',gal(d.tags)),stikers:()=>h('Stikers',gal(d.stikers)),
  destacados:()=>h('Destacados',lista(d.destacados))
 };
+const I={'inicio': '<path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/>', 'novedades': '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>', 'resultados': '<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 5M16 6h4a4 4 0 01-4 5M12 13v7M8 20h8"/>', 'caraacara': '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20a5 5 0 0110 0M12 20a5 5 0 0110 0"/>', 'destacados': '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.700l-5.500 3 1.2-6.100-4.500-4.200 6.100-.8z"/>', 'musica': '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', '+': '<path d="M12 5v14M5 12h14"/>', 'eventos': '<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>', 'graffiti': '<path d="M7 9h8v12H7zM9 9V6h4v3M11 6V3M17 4h.01M20 3h.01M19 7h.01"/>', 'stikers': '<path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 function pinta(){
  $('#vista').innerHTML=(vista[actual]||(()=>h(A[actual],lista(d[actual=='novedades'?'publicaciones':actual]))))();
- $('#barra').innerHTML=r.nav.map(k=>`<button data-ir="${k}" class="${k==actual||(k=='+'&&r.mas.includes(actual))?'activo':''}" ${k=='+'?'aria-label="Más"':''}>${k=='+'?'＋':A[k]}</button>`).join('');
+ $('#barra').innerHTML=r.nav.map(k=>`<button data-ir="${k}" class="${k==actual||(k=='+'&&r.mas.includes(actual))?'activo':''}" >${ico(k)}<span>${k=='+'?'Más':A[k]}</span></button>`).join('');
  $('#mas').innerHTML=r.mas.map(k=>`<button data-ir="${k}">${A[k]}</button>`).join('');
 }
 const personas=l=>l.flatMap(i=>Object.keys(P[i]?.roles||{}).map(x=>`<a href="${url(i,x)}">${P[i].nombre} · ${R[x].nombre}</a>`)).join('')||'<p class="vacio">Sin resultados.</p>';
