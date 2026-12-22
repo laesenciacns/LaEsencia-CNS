@@ -12,21 +12,15 @@ const lista=a=>a&&a.length?a.map(x=>`<article><h3>${e(x.titulo||x)}</h3><p>${e(x
 const gal=a=>a&&a.length?'<div class="g">'+a.map(s=>`<a href="${e(s)}" target="_blank"><img loading="lazy" src="${e(s)}" alt=""></a>`).join('')+'</div>':vacio;
 const vids=a=>a.length?a.map(v=>`<iframe loading="lazy" allowfullscreen title="Vídeo de ${e(p.nombre)}" src="https://www.youtube-nocookie.com/embed/${e(v)}"></iframe>`).join(''):vacio;
 const h=(t,c)=>`<h2>${t}</h2>${c}`;
-const si=(k,t,f=lista)=>d[k]?.length?h(t,f(d[k])):'';
-const extra={freestyler:()=>si('trayectoria','Trayectoria')+si('competiciones','Competiciones')+si('actuaciones','Actuaciones')+si('videos','Vídeos',vids),
- artista:()=>si('lanzamientos','Lanzamientos')+si('videoclips','Videoclips',vids),
- graffitero:()=>si('murales','Murales',gal)+si('procesos','Procesos creativos')+si('proyectos','Proyectos')};
 const vista={
  inicio:()=>`<img class="foto" src="${e(p.foto)}" alt="${e(p.nombre)}"><h1>${e(p.nombre)}</h1>
   <p>${Object.keys(p.roles).map(x=>`<a href="${url(id,x)}"><button class="${x==rol?'activo':''}">${R[x].nombre}</button></a>`).join(' ')} <button id="fav">${favs().includes(id)?'★ En favoritos':'☆ Favorito'}</button></p>
   <p>${e(p.presentacion)||'<span class="vacio">Sin presentación todavía.</span>'}</p><p>📍 ${e(p.localidad)||'Localidad sin indicar'}</p>
-  ${extra[rol]()}
   ${h('Destacado',lista(d.destacados))}${h('Galería',gal(p.galeria))}${h('Publicaciones',lista(d.publicaciones))}${h('Colaboraciones',lista(p.colaboraciones))}
   ${h('Redes',p.redes.length?p.redes.map(x=>`<a href="${e(x.url)}">${e(x.nombre)}</a>`).join(' '):vacio)}
-  <p><a href="studio/editores/perfil.html?rol=${rol}&p=${id}">Editar en STUDIO</a></p>
   ${p.original?`<p><a href="${p.original}">Ver la página clásica</a></p>`:''}`,
  caraacara:()=>`<h2>Cara a cara</h2><select id="rival"><option value="">Elige rival</option>${Object.keys(P).filter(i=>i!=id&&P[i].roles[rol]).map(i=>`<option value="${i}">${P[i].nombre}</option>`).join('')}</select><div id="duelo"></div>`,
- musica:()=>h('Mi música',vids(d.videos||p.videos)),reproductor:()=>h('Reproductor',vids(d.videos||p.videos)),
+ musica:()=>h('Mi música',vids(p.videos)),reproductor:()=>h('Reproductor',vids(p.videos)),
  biografia:()=>h('Biografía',d.biografia?`<p>${e(d.biografia)}</p>`:vacio),
  graffiti:()=>h('Graffiti',gal(d.obras||p.galeria)),bocetos:()=>h('Bocetos',gal(d.bocetos)),tags:()=>h('Tags',gal(d.tags)),stikers:()=>h('Stikers',gal(d.stikers)),
  destacados:()=>h('Destacados',lista(d.destacados))
