@@ -12,6 +12,24 @@ const lista=a=>a&&a.length?a.map(x=>`<article><h3>${e(x.titulo||x)}</h3><p>${e(x
 const gal=a=>a&&a.length?'<div class="g">'+a.map(s=>`<a href="${e(s)}" target="_blank"><img loading="lazy" src="${e(s)}" alt=""></a>`).join('')+'</div>':vacio;
 const vids=a=>a.length?a.map(v=>`<iframe loading="lazy" allowfullscreen title="Vídeo de ${e(p.nombre)}" src="https://www.youtube-nocookie.com/embed/${e(v)}"></iframe>`).join(''):vacio;
 const h=(t,c)=>`<h2>${t}</h2>${c}`;
+const titulos={};
+const fecha=v=>{const f=p.fechas?.[v];return f?`<small>Publicado el ${e(f)}</small>`:''};
+const tarjetas=(a,n)=>a.length?'<div class="vids">'+a.map((v,i)=>`<div class="vid"><button data-yt="${e(v)}" aria-label="Reproducir" style="background-image:url(https://i.ytimg.com/vi/${e(v)}/hqdefault.jpg)"><i>▶</i></button><b data-titulo="${e(v)}">${e(titulos[v]||n+' '+(i+1))}</b>${fecha(v)}</div>`).join('')+'</div>':vacio;
+const musica=t=>{const a=d.videos||p.videos,c=p.canciones;return c?h('Canciones',tarjetas(c,'Canción'))+'<div class="batallas">'+h('Batallas de canciones',tarjetas(a.filter(v=>!c.includes(v)),'Batalla'))+'</div>':h(t,tarjetas(a,'Vídeo'))};
+const datosYT={};
+const pideYT=v=>datosYT[v]||=fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+v).then(x=>x.json()).then(j=>{if(!j.title)throw 0;return j}).catch(()=>{delete datosYT[v];return null});
+async function nombres(){
+ await Promise.all([...document.querySelectorAll('[data-titulo]')].map(async el=>{const v=el.dataset.titulo,j=await pideYT(v);if(!j)return;titulos[v]=j.title;el.textContent=j.title;
+  const c=el.closest('.vid');c.dataset.canal=j.author_name||'';if(j.author_name&&!c.querySelector('em'))el.insertAdjacentHTML('afterend',`<em>${e(j.author_name)}</em>`)}));
+ agrupa();
+}
+function agrupa(){
+ const caja=document.querySelector('.batallas .vids');if(!caja||!caja.isConnected)return;
+ const grupos={};caja.querySelectorAll('.vid').forEach(c=>(grupos[c.dataset.canal||'Sin canal identificado']||=[]).push(c));
+ if(Object.keys(grupos).join()=='Sin canal identificado')return;
+ const dia=c=>(p.fechas?.[c.querySelector('[data-titulo]').dataset.titulo]||'').split('/').reverse().join('');
+ Object.keys(grupos).sort((a,b)=>a.localeCompare(b,'es')).forEach(n=>{const t=document.createElement('h3');t.textContent=n+' ('+grupos[n].length+')';caja.append(t,...grupos[n].sort((a,b)=>dia(b).localeCompare(dia(a))))});
+}
 const si=(k,t,f=lista)=>d[k]?.length?h(t,f(d[k])):'';
 const extra={freestyler:()=>si('trayectoria','Trayectoria')+si('competiciones','Competiciones')+si('actuaciones','Actuaciones')+si('videos','Vídeos',vids),
  artista:()=>si('lanzamientos','Lanzamientos')+si('videoclips','Videoclips',vids),
@@ -25,7 +43,7 @@ const vista={
   ${h('Redes',p.redes.length?p.redes.map(x=>`<a href="${e(x.url)}">${e(x.nombre)}</a>`).join(' '):vacio)}
   <p><a href="studio/editores/perfil.html?rol=${rol}&p=${id}">Editar en STUDIO</a></p>`,
  caraacara:()=>`<h2>Cara a cara</h2><select id="rival"><option value="">Elige rival</option>${Object.keys(P).filter(i=>i!=id&&P[i].roles[rol]).map(i=>`<option value="${i}">${P[i].nombre}</option>`).join('')}</select><div id="duelo"></div>`,
- musica:()=>h('Mi música',vids(d.videos||p.videos)),reproductor:()=>h('Reproductor',vids(d.videos||p.videos)),
+ musica:()=>musica('Mi música'),reproductor:()=>musica('Reproductor'),
  biografia:()=>h('Biografía',d.biografia?`<p>${e(d.biografia)}</p>`:vacio),
  graffiti:()=>h('Graffiti',gal(d.obras||p.galeria)),bocetos:()=>h('Bocetos',gal(d.bocetos)),tags:()=>h('Tags',gal(d.tags)),stikers:()=>h('Stikers',gal(d.stikers)),
  destacados:()=>h('Destacados',lista(d.destacados))
@@ -35,6 +53,7 @@ const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 function pinta(){
  $('#vista').innerHTML=(vista[actual]||(()=>h(A[actual],lista(d[actual=='novedades'?'publicaciones':actual]))))();
  $('#barra').innerHTML=r.nav.map(k=>`<button data-ir="${k}" class="${k==actual||(k=='+'&&r.mas.includes(actual))?'activo':''}" >${ico(k)}<span>${k=='+'?'Más':A[k]}</span></button>`).join('');
+ nombres();
  $('#mas').innerHTML=r.mas.map(k=>`<button data-ir="${k}">${A[k]}</button>`).join('');
 }
 const personas=l=>l.flatMap(i=>Object.keys(P[i]?.roles||{}).map(x=>`<a href="${url(i,x)}">${P[i].nombre} · ${R[x].nombre}</a>`)).join('')||'<p class="vacio">Sin resultados.</p>';
@@ -47,6 +66,7 @@ function panel(k){const el=$('#panel');if(!el.hidden&&el.dataset.k==k){el.hidden
  else if(k=='avisos'){const n=Object.values(p.roles).flatMap(x=>x.publicaciones||[]);el.innerHTML=lista(n)}
  else{el.innerHTML='<input id="bus" placeholder="Buscar nombre"><div id="res">'+personas(Object.keys(P))+'</div>';$('#bus').oninput=ev=>$('#res').innerHTML=personas(Object.keys(P).filter(i=>P[i].nombre.includes(ev.target.value.trim().toUpperCase())));$('#bus').focus()}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!ev.target.closest('#mas,[data-ir="+"]'))$('#mas').hidden=true;if(!b)return;
+ if(b.dataset.yt){const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1';fr.title='Vídeo';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(fr);return}
  if(b.dataset.panel)return panel(b.dataset.panel);
  if(b.dataset.ir=='+'){$('#mas').hidden=!$('#mas').hidden;return}
  if(b.dataset.ir){actual=b.dataset.ir;history.replaceState(null,'','#'+actual);$('#mas').hidden=true;$('#panel').hidden=true;pinta();scrollTo(0,0)}
