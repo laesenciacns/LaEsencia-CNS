@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-12-22 — Nueva portada de inicio
+- index.html rehecho según el diseño, con barras superior e inferior fijas.
+
+## 2026-12-22 — Cómics: viñetas redimensionables
+- En «Seleccionar» se arrastra la raya entre viñetas. Botón «Igualar viñetas».
+- Corregido el error de «Eliminar objeto» sin nada seleccionado.
+- Probado en Chromium (ratón y táctil emulado). No probado en iPhone.
+
 ## 2026-12-21 — Revisión GRAFFITI WORLD
 - Separada la clave de preferencias de GRAFFITI WORLD de la del editor 3D.
 - Añadida apertura y reproducción de vídeo local en REAL WORLD, sin fingir
