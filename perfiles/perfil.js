@@ -39,7 +39,10 @@ function pinta(){
 }
 const personas=l=>l.flatMap(i=>Object.keys(P[i]?.roles||{}).map(x=>`<a href="${url(i,x)}">${P[i].nombre} · ${R[x].nombre}</a>`)).join('')||'<p class="vacio">Sin resultados.</p>';
 function panel(k){const el=$('#panel');if(!el.hidden&&el.dataset.k==k){el.hidden=true;return}el.dataset.k=k;el.hidden=false;
- if(k=='menu')el.innerHTML='<a href="index.html">Portada</a><a href="esencia.html">La Esencia</a><a href="studio/index.html">STUDIO</a>';
+ if(k=='menu')el.innerHTML=`<div class="menu"><a class="principal" href="index.html"><img src="Img/logo-laesencia.png" alt=""><span>LA ESENCIA CNS</span></a>
+ <a href="studio/index.html">${ico('graffiti')}<span>Studio</span></a><a href="votaciones.html">${ico('resultados')}<span>Votaciones</span></a>
+ <a href="punto-norte-920/index.html">${ico('destacados')}<span>Punto Norte 920</span></a><a href="esencia.html#apps">${ico('+')}<span>Apps</span></a></div>
+ <h2>Perfiles</h2><div class="caras">${Object.keys(P).map(i=>`<a href="perfil.html?p=${i}" class="${i==id?'activo':''}"><img loading="lazy" src="${e(P[i].foto)}" alt=""><span>${e(P[i].nombre)}</span></a>`).join('')}</div>`;
  else if(k=='favoritos')el.innerHTML=personas(favs());
  else if(k=='avisos'){const n=Object.values(p.roles).flatMap(x=>x.publicaciones||[]);el.innerHTML=lista(n)}
  else{el.innerHTML='<input id="bus" placeholder="Buscar nombre"><div id="res">'+personas(Object.keys(P))+'</div>';$('#bus').oninput=ev=>$('#res').innerHTML=personas(Object.keys(P).filter(i=>P[i].nombre.includes(ev.target.value.trim().toUpperCase())));$('#bus').focus()}}
