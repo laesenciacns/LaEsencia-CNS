@@ -20,7 +20,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--pur);outline-offset:3px}
 .mos img{display:block;width:100%;height:100%;object-fit:cover}
 .empty{max-width:760px;margin:18px auto 0;padding:22px 16px;color:var(--mut);text-align:center;border:1px dashed var(--line);border-radius:10px}
 .more{max-width:1100px;margin:34px auto 0;padding:0 16px 40px}.more h2{font-family:"Permanent Marker",Impact,sans-serif;font-weight:400;font-size:1.4rem;margin:0 0 12px}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(min-width:760px){.strip{grid-template-columns:repeat(7,1fr)}}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(min-width:760px){.strip{grid-template-columns:repeat(6,1fr)}}
 .strip a{position:relative;display:block;aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .strip img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .strip span{position:absolute;inset:auto 0 0;padding:14px 6px 6px;font-size:.75rem;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85))}
@@ -28,11 +28,12 @@ dialog{border:0;background:rgba(5,3,8,.96);color:var(--fg);width:100vw;max-width
 dialog::backdrop{background:#000}dialog img{position:absolute;inset:48px 0;margin:auto;max-width:100%;max-height:calc(100% - 96px);object-fit:contain}
 dialog button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
 .x{top:10px;right:10px}.pv{left:8px;top:50%}.nx{right:8px;top:50%}.pos{position:absolute;bottom:14px;width:100%;text-align:center;color:var(--mut);font-size:.85rem}
+.fotos{display:flex;justify-content:center;gap:10px}.hero .fotos img{width:auto;max-width:calc(50% - 5px);height:auto;max-height:520px;flex:0 1 auto;min-width:0}.fotos img:only-child{max-width:min(100%,260px)}.strip img{object-position:center 22%}
 </style></head><body>
 <div class="top"><a href="index.html">← La Esencia</a><b>UPPY</b></div>
-<section class="hero"><img src="Img/slot-uppy.webp" alt="UPPY"><p id="cnt"></p></section>
+<section class="hero"><div class="fotos"><img src="Img/inicio-06.webp" alt="UPPY"></div><p id="cnt"></p></section>
 <main><div class="mos" id="mos"></div><p class="empty" id="empty" hidden>Las fotos de UPPY llegan pronto.</p></main>
-<nav class="more" aria-label="Más perfiles"><h2>Más perfiles</h2><div class="strip"><a href="esencia.html" aria-label="La Esencia"><img src="Img/slot-esencia.webp" alt="" loading="lazy"><span>La Esencia</span></a><a href="obe.html" aria-label="OBE"><img src="Img/slot-obe.webp" alt="" loading="lazy"><span>OBE</span></a><a href="mdmai.html" aria-label="MDMAI"><img src="Img/slot-mdmai.webp" alt="" loading="lazy"><span>MDMAI</span></a><a href="sinte.html" aria-label="SINTE"><img src="Img/slot-sinte.webp" alt="" loading="lazy"><span>SINTE</span></a><a href="ceinos.html" aria-label="CEINOS"><img src="Img/slot-ceinos.webp" alt="" loading="lazy"><span>CEINOS</span></a><a href="abk-noas.html" aria-label="ABK × NOAS"><img src="Img/slot-abk-noas.webp" alt="" loading="lazy"><span>ABK × NOAS</span></a><a href="andy.html" aria-label="ANDY"><img src="Img/slot-andy.webp" alt="" loading="lazy"><span>ANDY</span></a></div></nav>
+<nav class="more" aria-label="Más perfiles"><h2>Más perfiles</h2><div class="strip"><a href="esencia.html" aria-label="La Esencia"><img src="Img/inicio-colab.webp" alt="" loading="lazy"><span>La Esencia</span></a><a href="obe.html" aria-label="OBE"><img src="Img/inicio-02.webp" alt="" loading="lazy"><span>OBE</span></a><a href="mdmai.html" aria-label="MDMAI"><img src="Img/inicio-03.webp" alt="" loading="lazy"><span>MDMAI</span></a><a href="sinte.html" aria-label="SINTE"><img src="Img/inicio-05.webp" alt="" loading="lazy"><span>SINTE</span></a><a href="ceinos.html" aria-label="CEINOS"><img src="Img/inicio-01.webp" alt="" loading="lazy"><span>CEINOS</span></a><a href="andy.html" aria-label="ANDY"><img src="Img/inicio-10.webp" alt="" loading="lazy"><span>ANDY</span></a></div></nav>
 <dialog id="lb"><button class="x" id="lx" aria-label="Cerrar">✕</button><button class="pv" id="lp" aria-label="Anterior">‹</button><img id="li" alt=""><button class="nx" id="ln" aria-label="Siguiente">›</button><div class="pos" id="lc"></div></dialog>
 <script>
 /* Fotos de UPPY: sube las imágenes a fotos/UPPY/ y añade aquí el nombre del archivo. */

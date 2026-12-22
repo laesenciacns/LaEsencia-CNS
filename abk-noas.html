@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ABK × NOAS · La Esencia</title><meta name="theme-color" content="#0b0710">
+<title>La Esencia de ABK + NOAS · La Esencia</title><meta name="theme-color" content="#0b0710">
 <meta name="description" content="Perfil de ABK × NOAS en La Esencia · Culture Node Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>:root{--bg:#0b0710;--fg:#f4f1f8;--mut:#9a93a6;--pur:#8b3dff;--line:#2a2133;--card:#150f1d}
@@ -29,11 +29,12 @@ dialog::backdrop{background:#000}dialog img{position:absolute;inset:48px 0;margi
 dialog button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
 .x{top:10px;right:10px}.pv{left:8px;top:50%}.nx{right:8px;top:50%}.pos{position:absolute;bottom:14px;width:100%;text-align:center;color:var(--mut);font-size:.85rem}
 .mos button{position:relative}.cap{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:.72rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.fotos{display:flex;justify-content:center;gap:10px}.hero .fotos img{width:auto;max-width:calc(50% - 5px);height:auto;max-height:520px;flex:0 1 auto;min-width:0}.fotos img:only-child{max-width:min(100%,260px)}.strip img{object-position:center 22%}
 </style></head><body>
-<div class="top"><a href="index.html">← La Esencia</a><b>ABK × NOAS</b></div>
-<section class="hero"><img src="Img/slot-abk-noas.webp" alt="ABK × NOAS"><p id="cnt"></p></section>
-<main><div class="mos" id="mos"></div><p class="empty" id="empty" hidden>Las fotos de ABK × NOAS llegan pronto. Mientras tanto: <a href="abk.html">ABK</a> · <a href="noas.html">NOAS</a></p></main>
-<nav class="more" aria-label="Más perfiles"><h2>Más perfiles</h2><div class="strip"><a href="esencia.html" aria-label="La Esencia"><img src="Img/slot-esencia.webp" alt="" loading="lazy"><span>La Esencia</span></a><a href="obe.html" aria-label="OBE"><img src="Img/slot-obe.webp" alt="" loading="lazy"><span>OBE</span></a><a href="mdmai.html" aria-label="MDMAI"><img src="Img/slot-mdmai.webp" alt="" loading="lazy"><span>MDMAI</span></a><a href="uppy.html" aria-label="UPPY"><img src="Img/slot-uppy.webp" alt="" loading="lazy"><span>UPPY</span></a><a href="sinte.html" aria-label="SINTE"><img src="Img/slot-sinte.webp" alt="" loading="lazy"><span>SINTE</span></a><a href="ceinos.html" aria-label="CEINOS"><img src="Img/slot-ceinos.webp" alt="" loading="lazy"><span>CEINOS</span></a><a href="andy.html" aria-label="ANDY"><img src="Img/slot-andy.webp" alt="" loading="lazy"><span>ANDY</span></a></div></nav>
+<div class="top"><a href="index.html">← La Esencia</a><b>La Esencia de ABK + NOAS</b></div>
+<section class="hero"><div class="fotos"><img src="Img/inicio-07.webp" alt="ABK"><img src="Img/inicio-09.webp" alt="NOAS"></div><p id="cnt"></p></section>
+<main><div class="mos" id="mos"></div><p class="empty" id="empty" hidden>Fotos por artista: <a href="abk.html">ABK</a> · <a href="noas.html">NOAS</a></p></main>
+<nav class="more" aria-label="Más perfiles"><h2>Más perfiles</h2><div class="strip"><a href="esencia.html" aria-label="La Esencia"><img src="Img/inicio-colab.webp" alt="" loading="lazy"><span>La Esencia</span></a><a href="obe.html" aria-label="OBE"><img src="Img/inicio-02.webp" alt="" loading="lazy"><span>OBE</span></a><a href="mdmai.html" aria-label="MDMAI"><img src="Img/inicio-03.webp" alt="" loading="lazy"><span>MDMAI</span></a><a href="uppy.html" aria-label="UPPY"><img src="Img/inicio-06.webp" alt="" loading="lazy"><span>UPPY</span></a><a href="sinte.html" aria-label="SINTE"><img src="Img/inicio-05.webp" alt="" loading="lazy"><span>SINTE</span></a><a href="ceinos.html" aria-label="CEINOS"><img src="Img/inicio-01.webp" alt="" loading="lazy"><span>CEINOS</span></a><a href="andy.html" aria-label="ANDY"><img src="Img/inicio-10.webp" alt="" loading="lazy"><span>ANDY</span></a></div></nav>
 <dialog id="lb"><button class="x" id="lx" aria-label="Cerrar">✕</button><button class="pv" id="lp" aria-label="Anterior">‹</button><img id="li" alt=""><button class="nx" id="ln" aria-label="Siguiente">›</button><div class="pos" id="lc"></div></dialog>
 <script>
 /* Fotos de ABK × NOAS: IDs de archivos de Google Drive (carpeta compartida). Añade aquí el ID de cada foto nueva. */
