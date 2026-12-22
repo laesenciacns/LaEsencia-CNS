@@ -1,0 +1,52 @@
+(()=>{'use strict';
+const P=LE_PERSONAS,R=LE_ROLES,A=LE_APARTADOS,$=s=>document.querySelector(s),q=new URLSearchParams(location.search);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const id=Object.hasOwn(P,q.get('p'))?q.get('p'):'obe',p=P[id];
+const rol=Object.hasOwn(p.roles,q.get('rol'))?q.get('rol'):Object.keys(p.roles)[0],r=R[rol],d=p.roles[rol];
+let actual=A[location.hash.slice(1)]?location.hash.slice(1):r.inicio;
+const favs=()=>{try{return JSON.parse(localStorage.getItem('le-favoritos'))||[]}catch{return[]}};
+const url=(i,x)=>`perfil.html?p=${i}&rol=${x}`;
+document.documentElement.style.setProperty('--c',r.color);document.title=p.nombre+' · '+r.nombre;
+const vacio='<p class="vacio">Todavía no hay nada publicado aquí.</p>';
+const lista=a=>a&&a.length?a.map(x=>`<article><h3>${e(x.titulo||x)}</h3><p>${e(x.texto)} ${e(x.fecha)}</p></article>`).join(''):vacio;
+const gal=a=>a&&a.length?'<div class="g">'+a.map(s=>`<a href="${e(s)}" target="_blank"><img loading="lazy" src="${e(s)}" alt=""></a>`).join('')+'</div>':vacio;
+const vids=a=>a.length?a.map(v=>`<iframe loading="lazy" allowfullscreen title="Vídeo de ${e(p.nombre)}" src="https://www.youtube-nocookie.com/embed/${e(v)}"></iframe>`).join(''):vacio;
+const h=(t,c)=>`<h2>${t}</h2>${c}`;
+const si=(k,t,f=lista)=>d[k]?.length?h(t,f(d[k])):'';
+const extra={freestyler:()=>si('trayectoria','Trayectoria')+si('competiciones','Competiciones')+si('actuaciones','Actuaciones')+si('videos','Vídeos',vids),
+ artista:()=>si('lanzamientos','Lanzamientos')+si('videoclips','Videoclips',vids),
+ graffitero:()=>si('murales','Murales',gal)+si('procesos','Procesos creativos')+si('proyectos','Proyectos')};
+const vista={
+ inicio:()=>`<img class="foto" src="${e(p.foto)}" alt="${e(p.nombre)}"><h1>${e(p.nombre)}</h1>
+  <p>${Object.keys(p.roles).map(x=>`<a href="${url(id,x)}"><button class="${x==rol?'activo':''}">${R[x].nombre}</button></a>`).join(' ')} <button id="fav">${favs().includes(id)?'★ En favoritos':'☆ Favorito'}</button></p>
+  <p>${e(p.presentacion)||'<span class="vacio">Sin presentación todavía.</span>'}</p><p>📍 ${e(p.localidad)||'Localidad sin indicar'}</p>
+  ${extra[rol]()}
+  ${h('Destacado',lista(d.destacados))}${h('Galería',gal(p.galeria))}${h('Publicaciones',lista(d.publicaciones))}${h('Colaboraciones',lista(p.colaboraciones))}
+  ${h('Redes',p.redes.length?p.redes.map(x=>`<a href="${e(x.url)}">${e(x.nombre)}</a>`).join(' '):vacio)}
+  <p><a href="studio/editores/perfil.html?rol=${rol}&p=${id}">Editar en STUDIO</a></p>
+  ${p.original?`<p><a href="${p.original}">Ver la página clásica</a></p>`:''}`,
+ caraacara:()=>`<h2>Cara a cara</h2><select id="rival"><option value="">Elige rival</option>${Object.keys(P).filter(i=>i!=id&&P[i].roles[rol]).map(i=>`<option value="${i}">${P[i].nombre}</option>`).join('')}</select><div id="duelo"></div>`,
+ musica:()=>h('Mi música',vids(d.videos||p.videos)),reproductor:()=>h('Reproductor',vids(d.videos||p.videos)),
+ biografia:()=>h('Biografía',d.biografia?`<p>${e(d.biografia)}</p>`:vacio),
+ graffiti:()=>h('Graffiti',gal(d.obras||p.galeria)),bocetos:()=>h('Bocetos',gal(d.bocetos)),tags:()=>h('Tags',gal(d.tags)),stikers:()=>h('Stikers',gal(d.stikers)),
+ destacados:()=>h('Destacados',lista(d.destacados))
+};
+function pinta(){
+ $('#vista').innerHTML=(vista[actual]||(()=>h(A[actual],lista(d[actual=='novedades'?'publicaciones':actual]))))();
+ $('#barra').innerHTML=r.nav.map(k=>`<button data-ir="${k}" class="${k==actual||(k=='+'&&r.mas.includes(actual))?'activo':''}" ${k=='+'?'aria-label="Más"':''}>${k=='+'?'＋':A[k]}</button>`).join('');
+ $('#mas').innerHTML=r.mas.map(k=>`<button data-ir="${k}">${A[k]}</button>`).join('');
+}
+const personas=l=>l.flatMap(i=>Object.keys(P[i]?.roles||{}).map(x=>`<a href="${url(i,x)}">${P[i].nombre} · ${R[x].nombre}</a>`)).join('')||'<p class="vacio">Sin resultados.</p>';
+function panel(k){const el=$('#panel');if(!el.hidden&&el.dataset.k==k){el.hidden=true;return}el.dataset.k=k;el.hidden=false;
+ if(k=='menu')el.innerHTML='<a href="index.html">Portada</a><a href="esencia.html">La Esencia</a><a href="studio/index.html">STUDIO</a>';
+ else if(k=='favoritos')el.innerHTML=personas(favs());
+ else if(k=='avisos'){const n=Object.values(p.roles).flatMap(x=>x.publicaciones||[]);el.innerHTML=lista(n)}
+ else{el.innerHTML='<input id="bus" placeholder="Buscar nombre"><div id="res">'+personas(Object.keys(P))+'</div>';$('#bus').oninput=ev=>$('#res').innerHTML=personas(Object.keys(P).filter(i=>P[i].nombre.includes(ev.target.value.trim().toUpperCase())));$('#bus').focus()}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!ev.target.closest('#mas,[data-ir="+"]'))$('#mas').hidden=true;if(!b)return;
+ if(b.dataset.panel)return panel(b.dataset.panel);
+ if(b.dataset.ir=='+'){$('#mas').hidden=!$('#mas').hidden;return}
+ if(b.dataset.ir){actual=b.dataset.ir;history.replaceState(null,'','#'+actual);$('#mas').hidden=true;$('#panel').hidden=true;pinta();scrollTo(0,0)}
+ if(b.id=='fav'){const f=favs(),n=f.includes(id)?f.filter(x=>x!=id):[...f,id];try{localStorage.setItem('le-favoritos',JSON.stringify(n))}catch{}pinta()}});
+document.addEventListener('change',ev=>{if(ev.target.id!='rival')return;const o=P[ev.target.value];$('#duelo').innerHTML=o?[p,o].map(x=>h(e(x.nombre),lista(x.roles[rol].resultados))).join(''):''});
+pinta();
+})();
