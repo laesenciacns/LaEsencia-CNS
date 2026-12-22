@@ -8,7 +8,7 @@ h1{font:400 2rem "Permanent Marker",Impact,sans-serif;margin:10px 0}h2{font-size
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-bottom:10px}.vacio{color:#9a93a6}.activo{border-color:var(--c);color:var(--c)}
 #barra{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#0b0710;border-top:1px solid var(--c)}
 #barra button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:8px 2px;font-size:.68rem;white-space:nowrap}#barra svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#mas{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;background:#1d1528;border-radius:12px}[hidden]{display:none!important}
+.apartados{display:grid;grid-template-columns:1fr 1fr;gap:10px}.apartados button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 8px}.apartados svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}[hidden]{display:none!important}
 #panel .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #panel .menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px;text-align:center;font-weight:700;background:linear-gradient(160deg,#241834,#150f1d);border:1px solid #3a2b50;border-radius:14px}
 #panel .menu .principal{grid-column:1/-1;flex-direction:row;gap:14px;font-size:1.3rem;border:2px solid var(--c)}
