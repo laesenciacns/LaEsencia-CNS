@@ -81,6 +81,14 @@
   var SUPABASE_KEY = 'sb_publishable__EDe3mhTYfdwMeu4P-VZBg_cEf_5xvF';
   var EVENT_KEY = 'pn920-votes-pass';
 
+  // Votaciones desactivadas temporalmente. El código se conserva; poner true para reactivar.
+  var VOTACIONES_ACTIVAS = false;
+  if (!VOTACIONES_ACTIVAS) {
+    document.getElementById('title').textContent = 'Votaciones desactivadas';
+    document.getElementById('meta').textContent = 'Temporalmente no disponible.';
+    return;
+  }
+
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
   var $ = function (id) { return document.getElementById(id); };
 

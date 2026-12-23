@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cuenta · La Esencia CNS</title>
+<link rel="stylesheet" href="css/le-cuenta.css">
+</head><body>
+<div class="le-top"><a href="index.html">LA ESENCIA CNS</a><span id="estado" class="meta"></span></div>
+<main class="le">
+  <h1>Cuenta</h1>
+
+  <!-- Sesión activa: registrada o invitada -->
+  <section id="activa" class="oculto">
+    <div class="box">
+      <p id="quien"></p>
+      <p><a id="ir-perfiles" href="mis-perfiles.html">Mis perfiles</a></p>
+      <button id="salir" type="button">Salir</button>
+    </div>
+  </section>
+
+  <!-- Sin sesión -->
+  <section id="sinSesion">
+    <h2>Entrar con tu cuenta</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tab-entrar" role="tab" aria-selected="true">Entrar</button>
+      <button type="button" id="tab-registro" role="tab" aria-selected="false">Crear cuenta</button>
+    </div>
+
+    <form id="formEntrar" class="box">
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+      <button class="principal" type="submit">Entrar</button>
+    </form>
+
+    <form id="formRegistro" class="box oculto">
+      <label>Nombre público<input name="nombre" maxlength="60" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Contraseña (mínimo 8 caracteres)<input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+      <button class="principal" type="submit">Crear cuenta</button>
+      <p class="meta">Te enviaremos un email para confirmar tu dirección antes de entrar.</p>
+    </form>
+
+    <h2>Entrar como invitado</h2>
+    <form id="formInvitado" class="box">
+      <label>Nombre provisional<input name="nombre" maxlength="40" placeholder="Cómo quieres aparecer" required></label>
+      <button type="submit">Entrar como invitado</button>
+      <p class="meta">Sin email ni contraseña. Tu sesión dura lo que dure esta pestaña. Como invitado no tienes acceso a perfiles privados ni a la administración.</p>
+    </form>
+  </section>
+
+  <p id="msg" class="msg" role="status"></p>
+</main>
+
+<script src="js/le-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/le-cuenta.js"></script>
+<script>
+(() => {
+  'use strict';
+  const L = window.LE_CUENTA, $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  // Solo se redirige a páginas propias del sitio (p. ej. mis-perfiles.html?x=1).
+  // Evita redirecciones externas y javascript: en un enlace manipulado.
+  const volverRaw = params.get('volver') || '';
+  const volver = /^[a-z0-9-]+\.html(\?[A-Za-z0-9_=&%.-]*)?$/i.test(volverRaw) ? volverRaw : null;
+  const msg = (t, error) => { $('msg').textContent = t; $('msg').className = 'msg ' + (error ? 'error' : 'ok'); };
+
+  function tab(a) {
+    const entrar = a === 'entrar';
+    $('tab-entrar').setAttribute('aria-selected', entrar);
+    $('tab-registro').setAttribute('aria-selected', !entrar);
+    $('formEntrar').classList.toggle('oculto', !entrar);
+    $('formRegistro').classList.toggle('oculto', entrar);
+    msg('');
+  }
+  $('tab-entrar').onclick = () => tab('entrar');
+  $('tab-registro').onclick = () => tab('registro');
+
+  async function pinta() {
+    const id = await L.identidad().catch(() => ({ tipo: null }));
+    const activa = id.tipo !== null;
+    $('activa').classList.toggle('oculto', !activa);
+    $('sinSesion').classList.toggle('oculto', activa);
+    $('estado').textContent = id.tipo === 'registrado' ? 'Cuenta' : id.tipo === 'invitado' ? 'Invitado' : '';
+    if (id.tipo === 'registrado') $('quien').innerHTML = 'Has entrado como <strong></strong> <span class="chip">cuenta</span>';
+    if (id.tipo === 'registrado') $('quien').querySelector('strong').textContent = id.nombre;
+    if (id.tipo === 'invitado') $('quien').innerHTML = 'Entrado como invitado: <strong></strong> <span class="chip">invitado</span>';
+    if (id.tipo === 'invitado') $('quien').querySelector('strong').textContent = id.nombre;
+    // Solo una cuenta registrada cumple requerirCuenta(); un invitado no debe volver atrás (bucle).
+    if (id.tipo === 'registrado' && volver) location.replace(volver);
+    return id;
+  }
+
+  const boton = (f, on) => f.querySelector('button[type=submit]').disabled = on;
+
+  $('formEntrar').onsubmit = async e => {
+    e.preventDefault(); const f = e.target; boton(f, true); msg('Entrando…');
+    try {
+      const d = Object.fromEntries(new FormData(f));
+      await L.entrar(d);
+      msg('Listo.');
+      await pinta();
+    } catch (err) { msg(err.message, true); }
+    finally { boton(f, false); }
+  };
+
+  $('formRegistro').onsubmit = async e => {
+    e.preventDefault(); const f = e.target; boton(f, true); msg('Creando cuenta…');
+    try {
+      const d = Object.fromEntries(new FormData(f));
+      const r = await L.registrar(d);
+      if (r.necesitaConfirmar) msg('Cuenta creada. Revisa tu email y confirma tu dirección para entrar.');
+      else { msg('Cuenta creada.'); await pinta(); }
+      f.reset();
+    } catch (err) { msg(err.message, true); }
+    finally { boton(f, false); }
+  };
+
+  $('formInvitado').onsubmit = async e => {
+    e.preventDefault(); const f = e.target; boton(f, true); msg('Entrando como invitado…');
+    try {
+      await L.entrarInvitado(f.nombre.value);
+      msg('Listo.');
+      await pinta();
+    } catch (err) { msg(err.message, true); }
+    finally { boton(f, false); }
+  };
+
+  $('salir').onclick = async () => {
+    try {
+      const id = await L.identidad();
+      if (id.tipo === 'registrado') await L.salir(); else L.salirInvitado();
+      msg('Sesión cerrada.');
+      await pinta();
+    } catch (err) { msg(err.message, true); }
+  };
+
+  pinta();
+})();
+</script>
+</body></html>

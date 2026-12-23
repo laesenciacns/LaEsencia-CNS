@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ajustes del perfil · La Esencia CNS</title>
+<link rel="stylesheet" href="css/le-cuenta.css">
+</head><body>
+<div class="le-top"><a href="mis-perfiles.html">← Mis perfiles</a><span id="rolTxt" class="meta"></span></div>
+<main class="le">
+  <h1 id="titulo">Ajustes del perfil</h1>
+  <p id="msg" class="msg" role="status"></p>
+
+  <div id="contenido" class="oculto">
+    <h2>Administración y colaboradores</h2>
+    <p class="meta">Añade personas por correo electrónico. Cada perfil tiene sus propios administradores y colaboradores: un permiso aquí no da acceso a ningún otro perfil.</p>
+
+    <form id="formInvitar" class="box">
+      <label>Email<input name="email" type="email" required maxlength="254"></label>
+      <label>Permiso
+        <select name="rol" id="rolSelect"></select>
+      </label>
+      <button class="principal" type="submit">Enviar invitación</button>
+      <p class="meta">La invitación queda pendiente. Cuando esa persona cree su cuenta con ese mismo email y confirme su dirección, al entrar verá el perfil en «Mis perfiles». Por ahora no enviamos correos automáticos: avísale tú con el enlace de registro.</p>
+      <button type="button" id="copiarEnlace">Copiar enlace de registro</button>
+    </form>
+
+    <h2>Personas con acceso</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Nombre</th><th>Email</th><th>Permiso</th><th></th></tr></thead>
+      <tbody id="miembros"></tbody></table></div>
+
+    <h2>Invitaciones</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Email</th><th>Permiso</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="invitaciones"></tbody></table></div>
+
+    <div id="zonaPropietario" class="oculto">
+      <h2>Publicación y eliminación</h2>
+      <p>Para publicar o cambiar el contenido, usa <a id="editar" href="#">el formulario del perfil</a>.</p>
+      <h2>Zona de peligro</h2>
+      <p class="meta">Eliminar el perfil borra su contenido y todos sus permisos. Solo lo puede hacer el propietario.</p>
+      <button id="eliminar" class="peligro" type="button">Eliminar este perfil</button>
+    </div>
+  </div>
+</main>
+
+<script src="js/le-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/le-cuenta.js"></script>
+<script>
+(async () => {
+  'use strict';
+  const L = window.LE_CUENTA, $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const id = q.get('id');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const msg = (t, error) => { $('msg').textContent = t; $('msg').className = 'msg ' + (error ? 'error' : 'ok'); };
+  const ROL = { propietario: 'Propietario', administrador: 'Administrador', colaborador: 'Colaborador' };
+  const ESTADO = { pendiente: 'Pendiente', aceptada: 'Aceptada', revocada: 'Cancelada' };
+
+  const yo = await L.requerirCuenta();
+  let rol = null, perfil = null;
+
+  async function cargar() {
+    const [miembros, invitaciones] = await Promise.all([
+      L.rpc('le_miembros_perfil', { p_perfil: id }),
+      L.rpc('le_invitaciones_perfil', { p_perfil: id })
+    ]);
+
+    // Permisos sobre cada fila: el propietario gestiona a todos; el administrador solo a colaboradores.
+    const puede = r => rol === 'propietario' ? r !== 'propietario' : (rol === 'administrador' && r === 'colaborador');
+    $('miembros').innerHTML = miembros.map(m => `
+      <tr>
+        <td>${esc(m.nombre)}${m.user_id === yo.id ? ' <span class="chip">tú</span>' : ''}</td>
+        <td>${esc(m.email)}</td>
+        <td>${esc(ROL[m.rol] || m.rol)}</td>
+        <td>${m.rol !== 'propietario' && puede(m.rol)
+          ? `<button type="button" data-retirar="${m.user_id}">Retirar</button>` : ''}</td>
+      </tr>`).join('') || '<tr><td colspan="4" class="meta">Nadie más tiene acceso.</td></tr>';
+
+    $('invitaciones').innerHTML = invitaciones.map(i => `
+      <tr>
+        <td>${esc(i.email)}</td>
+        <td>${esc(ROL[i.rol] || i.rol)}</td>
+        <td>${esc(ESTADO[i.estado] || i.estado)}</td>
+        <td>${i.estado === 'pendiente' && puede(i.rol)
+          ? `<button type="button" data-revocar="${i.id}">Cancelar</button>` : ''}</td>
+      </tr>`).join('') || '<tr><td colspan="4" class="meta">No hay invitaciones.</td></tr>';
+  }
+
+  try {
+    const mis = await L.rpc('le_mis_perfiles');
+    perfil = mis.find(p => p.id === id);
+    rol = perfil ? perfil.rol : null;
+    if (!rol || rol === 'colaborador') throw new Error('Solo el propietario y los administradores pueden cambiar los ajustes de este perfil.');
+
+    $('titulo').textContent = perfil.nombre;
+    $('rolTxt').textContent = ROL[rol];
+    $('editar').href = `perfil-formulario.html?id=${id}`;
+
+    // Opciones de permiso según quién invita
+    $('rolSelect').innerHTML = (rol === 'propietario'
+      ? '<option value="colaborador">Colaborador</option><option value="administrador">Administrador</option>'
+      : '<option value="colaborador">Colaborador</option>');
+
+    if (rol === 'propietario') {
+      $('zonaPropietario').classList.remove('oculto');
+    }
+    $('contenido').classList.remove('oculto');
+    await cargar();
+  } catch (err) {
+    msg(err.message, true);
+  }
+
+  $('formInvitar').onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      await L.rpc('le_invitar_miembro', { p_perfil: id, p_email: f.email.value, p_rol: f.rol.value });
+      msg('Invitación enviada. Queda pendiente hasta que esa persona confirme su cuenta.');
+      f.email.value = '';
+      await cargar();
+    } catch (err) { msg(err.message, true); }
+    finally { btn.disabled = false; }
+  };
+
+  $('copiarEnlace').onclick = async () => {
+    const url = new URL('cuenta.html', location.href).href;
+    try { await navigator.clipboard.writeText(url); msg('Enlace copiado: ' + url); }
+    catch { msg('Copia este enlace: ' + url); }
+  };
+
+  $('contenido').addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    try {
+      if (b.dataset.retirar) {
+        if (!confirm('¿Retirar el acceso a esta persona?')) return;
+        await L.rpc('le_retirar_miembro', { p_perfil: id, p_user: b.dataset.retirar });
+        msg('Acceso retirado.');
+        await cargar();
+      } else if (b.dataset.revocar) {
+        await L.rpc('le_revocar_invitacion', { p_invitacion: b.dataset.revocar });
+        msg('Invitación cancelada.');
+        await cargar();
+      }
+    } catch (err) { msg(err.message, true); }
+  });
+
+  $('eliminar').onclick = async () => {
+    if (!confirm('Esto borra el perfil, su contenido y todos sus permisos. ¿Continuar?')) return;
+    try {
+      await L.rpc('le_eliminar_perfil', { p_id: id });
+      location.replace('mis-perfiles.html');
+    } catch (err) { msg(err.message, true); }
+  };
+})();
+</script>
+</body></html>

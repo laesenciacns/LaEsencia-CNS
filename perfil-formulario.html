@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Perfil · La Esencia CNS</title>
+<link rel="stylesheet" href="css/le-cuenta.css">
+</head><body>
+<div class="le-top"><a href="mis-perfiles.html">← Mis perfiles</a><span id="tipo" class="meta"></span></div>
+<main class="le">
+  <h1 id="titulo">Perfil</h1>
+  <p id="msg" class="msg" role="status"></p>
+  <form id="form" class="oculto">
+    <div id="campos"></div>
+    <fieldset>
+      <legend>Publicación</legend>
+      <label><input type="checkbox" id="publicado" style="width:auto"> Publicado (visible para cualquiera)</label>
+      <p class="meta" id="ayudaPub"></p>
+    </fieldset>
+    <button class="principal" type="submit" id="guardar">Guardar</button>
+    <p class="meta"><a id="ajustes" href="#" class="oculto">Ajustes y colaboradores</a></p>
+  </form>
+</main>
+
+<script src="js/le-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/le-cuenta.js"></script>
+<script src="perfiles/tipos/comun.js"></script>
+<script>
+(async () => {
+  'use strict';
+  const L = window.LE_CUENTA, $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const TIPOS = ['musica', 'graffiti', 'comics', 'organizacion'];   // tipos con formulario propio
+  const msg = (t, error) => { $('msg').textContent = t; $('msg').className = 'msg ' + (error ? 'error' : 'ok'); };
+  const fin = (t) => { $('msg').textContent = t; $('msg').className = 'msg'; };
+
+  await L.requerirCuenta();
+
+  function cargaTipo(tipo) {
+    if (!TIPOS.includes(tipo)) return Promise.reject(new Error('Este tipo de perfil no tiene formulario todavía.'));
+    return new Promise((ok, ko) => {
+      const s = document.createElement('script');
+      s.src = `perfiles/tipos/${tipo}.js`;
+      s.onload = () => ok(window.LE_TIPOS_PERFIL[tipo]);
+      s.onerror = () => ko(new Error('No se pudo cargar el formulario de este tipo.'));
+      document.head.append(s);
+    });
+  }
+
+  let perfilId = q.get('id'), tipo = q.get('tipo'), rol = 'propietario', leer = null;
+
+  try {
+    if (perfilId) {
+      // Edición: RLS decide qué filas se ven; el rol decide qué se puede tocar.
+      const { data: fila, error } = await L.cliente().from('le_perfiles').select('*').eq('id', perfilId).maybeSingle();
+      if (error) throw new Error(L.mensaje(error));
+      if (!fila) throw new Error('No tienes acceso a este perfil.');
+      tipo = fila.tipo;
+      const mis = await L.rpc('le_mis_perfiles');
+      rol = (mis.find(p => p.id === perfilId) || {}).rol || null;
+      if (!rol) throw new Error('Este perfil está publicado, pero no tienes permiso para editarlo.');
+
+      const mod = await cargaTipo(tipo);
+      $('tipo').textContent = mod.nombre;
+      $('titulo').textContent = fila.nombre;
+      $('publicado').checked = fila.publicado;
+      $('ajustes').href = `perfil-ajustes.html?id=${perfilId}`;
+      $('ajustes').classList.toggle('oculto', rol === 'colaborador');
+      const esColab = rol === 'colaborador';
+      $('publicado').disabled = esColab;
+      $('ayudaPub').textContent = esColab ? 'Solo el propietario y los administradores pueden publicar.' : '';
+      leer = pintaTipo(mod, fila, esColab);
+    } else {
+      // Creación: el tipo debe estar habilitado y la cuenta debe ser creadora.
+      if (!tipo) throw new Error('Falta el tipo de perfil.');
+      const creables = await L.rpc('le_tipos_creables');
+      const permitido = creables.find(t => t.clave === tipo);
+      if (!permitido) throw new Error('No tienes habilitado este tipo de perfil.');
+      const mod = await cargaTipo(tipo);
+      $('tipo').textContent = permitido.nombre;
+      $('titulo').textContent = 'Nuevo perfil';
+      $('ayudaPub').textContent = 'Puedes publicarlo más tarde desde Ajustes.';
+      leer = pintaTipo(mod, {}, false);
+    }
+    $('form').classList.remove('oculto');
+  } catch (err) {
+    msg(err.message, true);
+  }
+
+  function pintaTipo(mod, fila, esColab) {
+    const cont = $('campos');
+    cont.innerHTML = '';
+    const valores = {
+      nombre: fila.nombre || '', nombre_artistico: fila.nombre_artistico || '',
+      foto_url: fila.foto_url || '', portada_url: fila.portada_url || '',
+      biografia: fila.biografia || '', datos: fila.datos || {}
+    };
+    const fn = mod.montar(cont, valores);
+    if (esColab) cont.querySelector('[name="nombre"]').disabled = true;
+    return fn;
+  }
+
+  $('form').onsubmit = async e => {
+    e.preventDefault();
+    const boton = $('guardar'); boton.disabled = true; fin('Guardando…');
+    try {
+      const { base, datos } = leer();
+      if (rol === 'colaborador') delete base.nombre;   // el colaborador no cambia el nombre
+      if (perfilId) {
+        const publicado = rol === 'colaborador' ? null : $('publicado').checked;
+        await L.rpc('le_actualizar_perfil', { p_id: perfilId, p_base: base, p_datos: datos, p_publicado: publicado });
+        msg('Guardado.');
+      } else {
+        const id = await L.rpc('le_crear_perfil', { p_tipo: tipo, p_base: base, p_datos: datos });
+        location.replace(`perfil-formulario.html?id=${id}&creado=1`);
+      }
+    } catch (err) {
+      msg(err.message, true);
+    } finally {
+      boton.disabled = false;
+    }
+  };
+
+  if (q.get('creado')) msg('Perfil creado. Puedes publicarlo cuando quieras.');
+})();
+</script>
+</body></html>

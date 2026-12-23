@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mis perfiles · La Esencia CNS</title>
+<link rel="stylesheet" href="css/le-cuenta.css">
+</head><body>
+<div class="le-top"><a href="index.html">LA ESENCIA CNS</a><a href="cuenta.html" id="cuenta" class="meta"></a></div>
+<main class="le">
+  <h1>Mis perfiles</h1>
+  <p id="msg" class="msg" role="status"></p>
+
+  <h2>Crear un perfil</h2>
+  <div id="crear" class="box"><p class="meta">Cargando los tipos que puedes crear…</p></div>
+
+  <h2>Perfiles</h2>
+  <ul id="lista" class="perfil-lista"><li class="meta">Cargando…</li></ul>
+</main>
+
+<script src="js/le-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/le-cuenta.js"></script>
+<script>
+(async () => {
+  'use strict';
+  const L = window.LE_CUENTA, $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const msg = (t, error) => { $('msg').textContent = t; $('msg').className = 'msg ' + (error ? 'error' : 'ok'); };
+  const ROL = { propietario: 'Propietario', administrador: 'Administrador', colaborador: 'Colaborador' };
+
+  const u = await L.requerirCuenta();          // invitados y visitantes van a cuenta.html
+  $('cuenta').textContent = u.nombre;
+
+  async function cargar() {
+    const [perfiles, tipos] = await Promise.all([L.rpc('le_mis_perfiles'), L.rpc('le_tipos_creables')]);
+
+    $('crear').innerHTML = tipos.length
+      ? '<p class="meta">Estos son los tipos de perfil que tienes habilitados.</p>'
+        + tipos.map(t => `<a class="boton" href="perfil-formulario.html?tipo=${encodeURIComponent(t.clave)}">Crear ${esc(t.nombre)}</a>`).join('')
+      : '<p class="meta">Por ahora no tienes habilitado ningún tipo de perfil. La plataforma decide quién puede crearlos.</p>';
+
+    $('lista').innerHTML = perfiles.length
+      ? perfiles.map(p => `
+          <li>
+            <strong>${esc(p.nombre)}</strong>${p.nombre_artistico ? ` <span class="meta">· ${esc(p.nombre_artistico)}</span>` : ''}
+            <span class="chip">${esc(ROL[p.rol] || p.rol)}</span>
+            <span class="chip">${p.publicado ? 'Publicado' : 'Sin publicar'}</span>
+            <div>
+              <a href="perfil-formulario.html?id=${p.id}">Editar contenido</a>
+              ${p.rol !== 'colaborador' ? ` · <a href="perfil-ajustes.html?id=${p.id}">Ajustes y colaboradores</a>` : ''}
+            </div>
+          </li>`).join('')
+      : '<li class="meta">Todavía no tienes perfiles con tu cuenta.</li>';
+  }
+
+  try {
+    const aceptadas = await L.aceptarInvitaciones();
+    if (aceptadas > 0) msg(`Se ${aceptadas === 1 ? 'ha aceptado 1 invitación' : `han aceptado ${aceptadas} invitaciones`} a perfiles.`);
+    await cargar();
+    // Enlace de administración solo si la cuenta es administradora de plataforma.
+    await L.rpc('le_admin_listar_tipos').then(() => {
+      $('cuenta').insertAdjacentHTML('afterend', '');
+      document.querySelector('main.le').insertAdjacentHTML('beforeend',
+        '<p><a class="boton" href="admin-tipos.html">Administrar tipos de perfil</a></p>');
+    }).catch(() => {});
+  } catch (err) {
+    msg(err.message, true);
+  }
+})();
+</script>
+</body></html>
