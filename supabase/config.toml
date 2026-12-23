@@ -1,0 +1,2 @@
+[functions.le-enviar-invitacion]
+verify_jwt = true
