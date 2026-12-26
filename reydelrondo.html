@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="Perfil documental de Rey del Rondo, organización de freestyle de Bizkaia. Eventos, historia, equipo, colaboraciones y vídeos.">
+<title>Rey del Rondo · La Esencia CNS</title>
+<style>
+:root{--bg:#09090d;--panel:#121219;--panel2:#191922;--line:#292936;--text:#f4f2f7;--muted:#a6a2b1;--purple:#8b35ff;--purple2:#bb82ff;--lime:#c8ed36;--top:58px;--bottom:72px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#251039 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:var(--top);padding-bottom:calc(var(--bottom) + 18px);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+
+/* Cabecera fija de lado a lado, sin bordes laterales */
+.topbar{height:var(--top);position:fixed;z-index:20;top:0;left:0;right:0;width:100%;background:#09090def;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.topside{display:flex;align-items:center;gap:14px}
+.topside.right{justify-content:flex-end}
+.topbtn{border:0;background:none;color:#d9d4e2;font-size:18px;padding:7px;cursor:pointer}
+.brand{font-size:11px;letter-spacing:.18em;font-weight:850;white-space:nowrap}
+.brand span{color:var(--purple2)}
+
+/* Portada a pantalla completa */
+.hero{position:relative;overflow:hidden;width:100%;min-height:330px;background:linear-gradient(115deg,#100b17 5%,#1d102b 52%,#09090d 100%);display:flex;align-items:flex-end;padding:26px 18px 24px;border-bottom:1px solid #3c2a52}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08070de8 0%,#08070d88 45%,transparent 100%),url('https://api.dailyrapp.com/storage/avatars/YCeqKLAN3e7Whrjvfxse5Fpt3Vcd5R98KRpZk8nO.jpg') center 30%/min(70vw,430px) auto no-repeat;opacity:.5;filter:saturate(.9)}
+.hero-content{position:relative;z-index:1;width:100%;max-width:980px;margin:0 auto}
+.identity{display:flex;align-items:flex-end;gap:15px}
+.logo{width:88px;height:88px;flex:0 0 88px;border-radius:50%;border:2px solid var(--purple2);object-fit:cover;box-shadow:0 0 30px #8b35ff55}
+.eyebrow,.kicker{color:var(--purple2);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,9vw,64px);line-height:.95;margin:7px 0 8px;letter-spacing:-.05em}
+.sub{color:#d0c8da;margin:0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.tag{border:1px solid #59406e;background:#1a1025;color:#e5d7f4;padding:5px 9px;border-radius:999px;font-size:11px}
+
+main{max-width:980px;margin:0 auto;padding:16px 14px 30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat span{font-size:11px;color:var(--muted)}
+
+.section{display:none;animation:fade .22s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 12px}
+.section-head h2{font-size:23px;margin:0;letter-spacing:-.03em}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#171720,#101016);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:11px}
+.card h3{margin:0 0 6px;font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.poster{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.poster img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#171720}
+.poster .meta{padding:10px}
+.poster strong{display:block;font-size:13px;line-height:1.25}
+.poster small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.event{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border-bottom:0}
+.datebox{border:1px solid #583b72;background:#1d1029;border-radius:12px;text-align:center;padding:7px 4px;height:62px}
+.datebox b{font-size:22px;display:block;line-height:1.1}
+.datebox span{font-size:10px;color:var(--purple2);font-weight:800}
+.event h3{margin:0 0 3px;font-size:14px}
+.event p{margin:0;color:var(--muted);font-size:12px}
+.event a{color:var(--purple2);font-size:11px;font-weight:750;display:inline-block;margin-top:5px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:#d5c9e2;font-size:10px;margin:3px 4px 0 0}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:14px;background:#000;display:block}
+.people{display:flex;flex-wrap:wrap;gap:7px}
+.person{background:#1b1722;border:1px solid #382b45;border-radius:10px;padding:8px 10px;font-size:12px}
+.notice{border-left:3px solid var(--lime);padding:11px 13px;background:#171b11;border-radius:0 12px 12px 0;color:#e2edc3;font-size:12px;margin:12px 0}
+.source-list{padding-left:18px;color:var(--muted);font-size:12px}
+.source-list li{margin:8px 0}
+.source-list a{color:var(--purple2);text-decoration:underline;text-underline-offset:3px}
+.external{display:inline-flex;align-items:center;gap:6px;color:var(--purple2);font-size:12px;font-weight:700;background:none;border:0;padding:0;cursor:pointer}
+.mapbox{border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.mapbox iframe{width:100%;height:230px;border:0;filter:grayscale(.25) invert(.9) hue-rotate(230deg)}
+.footer{color:#777181;text-align:center;font-size:10px;padding:20px 5px}
+
+/* Barra inferior */
+.bottomnav{position:fixed;z-index:25;bottom:0;left:0;right:0;width:100%;height:calc(var(--bottom) + env(safe-area-inset-bottom));padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#0b0a10f2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.navitem{border:0;background:none;color:#918b9c;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.navitem .ico{font-size:19px;line-height:1}
+.navitem.active{color:#d9b8ff}
+.navitem.plus .ico{width:36px;height:36px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:23px;box-shadow:0 0 18px #8b35ff66}
+.navitem.plus{transform:translateY(-9px);color:#e5d3fa}
+.menu-overlay{position:fixed;z-index:30;inset:0;background:#0009;display:none;align-items:end}
+.menu-overlay.show{display:flex}
+.plus-menu{width:100%;background:#15121b;border:1px solid #453450;border-radius:22px 22px 0 0;padding:20px 18px calc(25px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.plus-menu h3{grid-column:1/-1;margin:0 0 5px}
+.plus-menu button{background:#21182c;border:1px solid #443252;border-radius:12px;padding:13px;text-align:left;cursor:pointer}
+.closemenu{grid-column:1/-1;text-align:center!important;background:transparent!important;border:0!important;color:var(--muted)!important}
+
+@media(min-width:700px){
+  main{padding-left:24px;padding-right:24px}
+  .hero{min-height:400px;padding:34px 30px}
+  .hero:before{background-size:330px auto;background-position:75% 30%}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .event{grid-template-columns:65px 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topside">
+    <button class="topbtn" aria-label="Inicio" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂</button>
+    <button class="topbtn" aria-label="Archivo" onclick="switchTab('archivo')">⌕</button>
+  </div>
+  <div class="brand">LA ESENCIA <span>CNS</span></div>
+  <div class="topside right">
+    <button class="topbtn" aria-label="Compartir" onclick="sharePage()">↗</button>
+    <button class="topbtn" aria-label="Fuentes" onclick="switchTab('archivo');document.getElementById('fuentes').scrollIntoView({behavior:'smooth'})">⋯</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="identity">
+      <img class="logo" src="https://api.dailyrapp.com/storage/avatars/YCeqKLAN3e7Whrjvfxse5Fpt3Vcd5R98KRpZk8nO.jpg" alt="Logotipo de Rey del Rondo">
+      <div>
+        <div class="eyebrow">Organización · Bizkaia</div>
+        <h1>REY DEL<br>RONDO</h1>
+        <p class="sub">Freestyle · Euskadi · Cultura under</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">👑 Reydelrondo</span>
+      <span class="tag">📍 País Vasco</span>
+      <span class="tag">🎤 Batallas 1v1</span>
+      <span class="tag">🟣 Ranking y clasificatorias</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="stats">
+    <div class="stat"><b>20</b><span>batallas en Dailyrapp</span></div>
+    <div class="stat"><b>5</b><span>seguidores registrados</span></div>
+    <div class="stat"><b>3</b><span>localidades principales</span></div>
+  </div>
+
+  <!-- INICIO -->
+  <section id="inicio" class="section active">
+    <div class="section-head"><div><div class="kicker">Perfil de organización</div><h2>La escena del Rondo</h2><p>Una organización de freestyle con actividad documentada en Bizkaia.</p></div></div>
+    <div class="card">
+      <h3>Sobre Rey del Rondo</h3>
+      <p class="muted">Rey del Rondo es una organización de batallas de freestyle vinculada principalmente a Barakaldo, Bilbao y Portugalete. Su actividad pública documentada durante 2026 incluye eventos propios, clasificatorias regionales, colaboraciones con otras organizaciones y una liga de batallas escritas bajo el nombre REYDEBARRAS.</p>
+      <p class="muted">Su identidad gráfica pública utiliza un emblema circular con corona, muro de ladrillo y salpicaduras violetas.</p>
+    </div>
+
+    <div class="section-head"><div><div class="kicker">En portada</div><h2>Momentos y carteles</h2></div><button class="external" onclick="switchTab('media')">Ver galería ↗</button></div>
+    <div class="grid">
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/35ggcaCgdIXyd5ILfaW1TyZOftCNaqhCBTED9Utl.jpg" alt="Cartel El Retorno del Rey"><div class="meta"><strong>El Retorno del Rey</strong><small>23 octubre · Plaza de Ansio</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/JQ1XjdvpKkkkUDUqji2KwFFJr2MYr0UelPJdMzCL.jpg" alt="Cartel Supremacía Euskadi"><div class="meta"><strong>Supremacía Euskadi</strong><small>16 mayo · Bilbao</small></div></article>
+    </div>
+
+    <div class="section-head"><div><div class="kicker">Último registro</div><h2>Actividad reciente</h2></div></div>
+    <div class="card">
+      <div class="kicker">27 noviembre 2026 · Barakaldo</div>
+      <h3>Regional Euskadi Miraelbuenrap × Tapaiko Battles</h3>
+      <p class="muted small">Clasificación nacional con viaje pagado. Evento publicado en Dailyrapp con Rey del Rondo como organización vinculada.</p>
+      <a class="external" href="https://dailyrapp.com/battles/regional-euskadi-miraelbuenrap-x-tapaiko-battles" target="_blank" rel="noopener">Abrir ficha del evento ↗</a>
+    </div>
+    <div class="notice">Ficha documental en construcción. Los datos se han separado entre información publicada, relaciones observadas y campos todavía sin verificar.</div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section id="eventos" class="section">
+    <div class="section-head"><div><div class="kicker">Archivo de actividad</div><h2>Eventos registrados</h2><p>15 entradas visibles en el histórico consultado. El perfil indica 20 batallas en total.</p></div></div>
+    <div class="card">
+      <div class="event"><div class="datebox"><b>27</b><span>NOV 2026</span></div><div><h3>Regional Euskadi Miraelbuenrap × Tapaiko Battles</h3><p>Barakaldo · Clasificación nacional con viaje pagado · Inscripción 3 €</p><a href="https://dailyrapp.com/battles/regional-euskadi-miraelbuenrap-x-tapaiko-battles" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>20</b><span>NOV 2026</span></div><div><h3>Regional General Rap Euskadi</h3><p>Plaza de Ansio, Barakaldo · Inscripción 2 € · Viaje pagado a Alicante para la nacional.</p><a href="https://dailyrapp.com/battles/regional-general-rap-euskadi" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>23</b><span>OCT 2026</span></div><div><h3>Rey del Rondo: El Retorno del Rey</h3><p>Plaza de Ansio, Barakaldo · Formato 1v1 · Inscripción 1 € · Bote íntegro, clasificación y puntos para ranking conjunto con Tapaiko.</p><a href="https://dailyrapp.com/battles/rey-del-rondo-el-retorno-del-rey" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>22</b><span>AGO 2026</span></div><div><h3>Gran Final Nacional Supremacía MC</h3><p>Fuenlabrada · Participación en la final nacional.</p><a href="https://dailyrapp.com/users/reydelrondo/ultimas" target="_blank" rel="noopener">Ver histórico ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>25</b><span>JUL 2026</span></div><div><h3>Los Reyes del Tapao · Final nacional</h3><p>Plaza de Ansio, Barakaldo · Tapaiko Battles × Rey del Rondo.</p><a href="https://dailyrapp.com/battles/los-reyes-del-tapao" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>20</b><span>JUN 2026</span></div><div><h3>Los Reyes del Tapao · Última clasificatoria</h3><p>Plaza de Ansio, Barakaldo · Inscripción 3 € · Clasificación a la nacional.</p><a href="https://dailyrapp.com/battles/los-reyes-del-tapao-ultima-clasificatoria" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>13</b><span>JUN 2026</span></div><div><h3>Regional País Vasco · Miraelbuenrap Cantabria</h3><p>Plaza de Ansio, Barakaldo · Inscripción 3 € · Clasificación con viaje pagado a la final nacional.</p><a href="https://dailyrapp.com/battles/regional-pais-vasco-miraelbuenrap-cantabria" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>05</b><span>JUN 2026</span></div><div><h3>Larratxo Battles Regional · Segunda clasificatoria</h3><p>Bilbao · Muelle Evaristo Churruca · Inscripción 2 € · Colaboración con VS Battles.</p><a href="https://dailyrapp.com/battles/larratxo-battles-regional-2" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>29</b><span>MAY 2026</span></div><div><h3>Larratxo Battles Regional · Primera clasificatoria</h3><p>Plaza de Ansio, Barakaldo · Inscripción 2 € · Clasificación y puntos para ranking. Markel aparece como organizador en el anuncio.</p><a href="https://dailyrapp.com/battles/larratxo-battles-regional" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>16</b><span>MAY 2026</span></div><div><h3>Final Regional de Supremacía Euskadi</h3><p>Muelle Evaristo Churruca, Bilbao · Inscripción 3 € · Clasificación con viaje y estancia pagados a Madrid.</p><a href="https://dailyrapp.com/battles/final-regional-de-supremacia-euskadi" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>24</b><span>ABR 2026</span></div><div><h3>Preregional de Supremacía · Rey del Rondo</h3><p>Plaza de Ansio, Barakaldo · Jurado anunciado: Ibaitxu, Putopedro y Golfo · Host: Rek.</p><a href="https://dailyrapp.com/battles/preregional-de-supremacia-rey-del-rondo" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>14</b><span>MAR 2026</span></div><div><h3>REYDEBARRAS</h3><p>Arteka, Portugalete · Liga de batallas escritas · Anunciada con 8 MC.</p><a href="https://dailyrapp.com/battles/reydebarras" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>07</b><span>MAR 2026</span></div><div><h3>Los Reyes del Tapao · Tapaiko Battles</h3><p>Barakaldo · Fecha conjunta con Tapaiko Battles.</p><a href="https://dailyrapp.com/battles/los-reyes-del-tapao-tapaiko-battles" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>28</b><span>FEB 2026</span></div><div><h3>Los Reyes del Tapao · Fecha II</h3><p>Plaza Landaburu, Barakaldo · Inscripción 2 €.</p><a href="https://dailyrapp.com/battles/los-reyes-del-tapao-fecha-ii" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>07</b><span>FEB 2026</span></div><div><h3>Los Reyes del Tapao Regional</h3><p>Parque de Doña Casilda, Bilbao · Inscripción 2 € · Clasificación a la final nacional y producción gratuita de Kitos.</p><a href="https://dailyrapp.com/battles/los-reyes-del-tapao-regional" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+      <div class="event"><div class="datebox"><b>10</b><span>ENE 2026</span></div><div><h3>Rey del Rondo</h3><p>Anfiteatro de Santa Clara, Portugalete · Inscripción 1 € · Premio anunciado: 50 € + bote + camiseta RQ.</p><a href="https://dailyrapp.com/battles/rey-del-rondo" target="_blank" rel="noopener">Ficha Dailyrapp ↗</a></div></div>
+    </div>
+    <div class="notice">El perfil de Dailyrapp muestra 20 batallas, pero la vista de últimas batallas consultada expone 15 entradas. Las cinco restantes no se han completado por inferencia.</div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="section">
+    <div class="section-head"><div><div class="kicker">Personas y escena</div><h2>Equipo y participantes</h2><p>Personas mencionadas en fichas y carteles consultados.</p></div></div>
+    <div class="card"><h3>Speaker / Host</h3><div class="people"><span class="person">Rek · speaker en Supremacía</span></div><p class="muted small">Rek aparece identificado como speaker en la final regional del 16 de mayo y como host en el cartel de la preregional del 24 de abril. La equivalencia de su identidad con el AKA REK912 no está verificada.</p></div>
+    <div class="card"><h3>Jurados identificados</h3><div class="people"><span class="person">Golfo</span><span class="person">Arko</span><span class="person">Iglesias</span><span class="person">MELAK</span><span class="person">DEMOR</span><span class="person">Kitos</span><span class="person">Ibaitxu</span><span class="person">Putopedro</span></div><p class="muted small">Golfo, Arko e Iglesias aparecen en Supremacía Euskadi. MELAK, DEMOR y KITOS aparecen como jurados de Los Reyes del Tapao Regional. Ibaitxu y Putopedro aparecen en el cartel de la preregional.</p></div>
+    <div class="card"><h3>Clasificados anunciados · Supremacía Euskadi</h3><div class="people"><span class="person">OBE / @obe_wan_knobi</span><span class="person">@putopedro_</span><span class="person">@ibai_39.7</span><span class="person">@usuuuj</span><span class="person">@jul_elc</span><span class="person">@julenfree</span><span class="person">@bardors010</span></div><p class="muted small">La publicación separa clasificados de Tapaiko (TPK) y Rey del Rondo (RDR). No se presenta esta lista como plantilla fija de la organización.</p></div>
+    <div class="card"><h3>Otras personas mencionadas</h3><div class="people"><span class="person">Markel ZS</span><span class="person">Kitos / @elmarkopiso</span><span class="person">Hazi</span><span class="person">Ragnarök</span><span class="person">PSQ31001</span><span class="person">AWA1312</span><span class="person">Prometheus-BiB</span></div><p class="muted small">Markel aparece como organizador en la comunicación de Larratxo Battles. Kitos está vinculado a la producción gratuita anunciada para el ganador de la regional de febrero.</p></div>
+    <div class="notice">Fundadores, responsables legales y miembros permanentes del equipo: no identificados en las fuentes consultadas.</div>
+  </section>
+
+  <!-- MEDIA -->
+  <section id="media" class="section">
+    <div class="section-head"><div><div class="kicker">Archivo visual</div><h2>Fotos y carteles</h2><p>Imágenes originales enlazadas desde las fichas públicas de Dailyrapp.</p></div></div>
+    <div class="grid">
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/avatars/YCeqKLAN3e7Whrjvfxse5Fpt3Vcd5R98KRpZk8nO.jpg" alt="Logo oficial de Rey del Rondo"><div class="meta"><strong>Emblema Rey del Rondo</strong><small>Avatar público Dailyrapp</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/v26Ii6iBZq59oOmgE7tVIMVD64zI1rK0nSBeVXdO.jpg" alt="Cartel Rey del Rondo enero 2026"><div class="meta"><strong>Rey del Rondo · Enero</strong><small>Portugalete · 10 enero 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/5XyYCqE54gbv6Z4vvZLUjKVrrvuBtkCFQE7wy6gX.jpg" alt="Cartel Los Reyes del Tapao regional"><div class="meta"><strong>Los Reyes del Tapao · Regional</strong><small>Bilbao · 7 febrero 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/vAA7Cfr0RlHSVhXxzDvGOJkUBLzTc8xFK3uAsA6p.jpg" alt="Cartel Los Reyes del Tapao fecha Rey del Rondo"><div class="meta"><strong>Los Reyes del Tapao · Fecha RDR</strong><small>Barakaldo · 28 febrero 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/B8Vu5N4XF4J49qOMtvhzknNsAUy9dt09kOuqcF94.jpg" alt="Cartel Los Reyes del Tapao fecha Tapaiko"><div class="meta"><strong>Los Reyes del Tapao · Fecha Tapaiko</strong><small>Barakaldo · 7 marzo 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/W2RVZpfwoZyMfUYBHku6clAYCKzKiR9kPtRIB0KE.jpg" alt="Cartel Rey de Barras"><div class="meta"><strong>REYDEBARRAS</strong><small>Portugalete · 14 marzo 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/eW7Uq8gSfHLFsyUxKWmP7Bz6nPWHlV6skePGrSX6.jpg" alt="Cartel Supremacía Euskadi preregional"><div class="meta"><strong>Preregional Supremacía</strong><small>Barakaldo · 24 abril 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/JQ1XjdvpKkkkUDUqji2KwFFJr2MYr0UelPJdMzCL.jpg" alt="Cartel final regional Supremacía Euskadi"><div class="meta"><strong>Final Regional Supremacía</strong><small>Bilbao · 16 mayo 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/6gdckgXqnqCFXC35PGxL7wSKDs5mdCYxs7VtnHvq.jpg" alt="Cartel Larratxo Battles 29 mayo"><div class="meta"><strong>Larratxo Battles · 1.ª regional</strong><small>Barakaldo · 29 mayo 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/k0bSt0ncXaFZK8Qn3uYpK2RalIsJgryjj3M4PuMC.jpg" alt="Cartel Larratxo Battles 5 junio"><div class="meta"><strong>Larratxo Battles · 2.ª regional</strong><small>Bilbao · 5 junio 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/xLSOhlGYM57VZUyzzbxCjwkOsqDNfVVZ7b6eAy27.jpg" alt="Cartel regional Miraelbuenrap Cantabria"><div class="meta"><strong>Regional Miraelbuenrap Cantabria</strong><small>Barakaldo · 13 junio 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/R404LM1e11HQVdrDKLosuCN6JEYG2anyFlgcvMbP.jpg" alt="Cartel última clasificatoria Reyes del Tapao"><div class="meta"><strong>Última clasificatoria · Reyes del Tapao</strong><small>Barakaldo · 20 junio 2026</small></div></article>
+      <article class="poster"><img loading="lazy" src="https://api.dailyrapp.com/storage/posters/35ggcaCgdIXyd5ILfaW1TyZOftCNaqhCBTED9Utl.jpg" alt="Cartel El Retorno del Rey"><div class="meta"><strong>El Retorno del Rey</strong><small>Barakaldo · 23 octubre 2026</small></div></article>
+    </div>
+
+    <div class="section-head"><div><div class="kicker">Vídeo localizado</div><h2>Batallas en vídeo</h2><p>Vídeo público relacionado directamente con una regional organizada por Rey del Rondo × Tapaiko.</p></div></div>
+    <div class="card">
+      <iframe class="video" src="https://www.youtube-nocookie.com/embed/QXIP_Qa3jhQ" title="GABRI vs OBE · Octavos · Regional Supremacía País Vasco" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <h3 style="margin-top:12px">GABRI vs OBE ⚔️ Octavos</h3>
+      <p class="muted small">Regional Supremacía País Vasco · 16 mayo 2026. Organizan Rey del Rondo × Tapaiko. Grabación, edición y promoción: La Esencia · Culture Node Studio.</p>
+      <a class="external" href="https://www.youtube.com/watch?v=QXIP_Qa3jhQ" target="_blank" rel="noopener">Abrir en YouTube ↗</a>
+    </div>
+    <div class="notice">Se ha localizado este vídeo de batalla. No se han añadido vídeos de terceros ni material no confirmado como perteneciente a Rey del Rondo.</div>
+  </section>
+
+  <!-- ARCHIVO -->
+  <section id="archivo" class="section">
+    <div class="section-head"><div><div class="kicker">Mapa de relaciones</div><h2>Organizaciones y conexiones</h2><p>Colaboraciones y menciones documentadas en anuncios públicos.</p></div></div>
+    <div class="card"><h3>Colaboración recurrente</h3><p><b>Tapaiko Battles</b> <span class="pill">colaboración directa</span></p><p class="muted small">Coorganización de Los Reyes del Tapao, fechas clasificatorias y final nacional. También aparecen juntas en Supremacía Euskadi y otros anuncios.</p></div>
+    <div class="card"><h3>Otras organizaciones / circuitos</h3><div class="people"><span class="person">General Rap</span><span class="person">Sangre en Barras</span><span class="person">Miraelbuenrap</span><span class="person">Miraelbuenrap Cantabria</span><span class="person">VS Battles</span><span class="person">Larratxo Battles</span><span class="person">Freestyle Unity</span></div><p class="muted small">Aparecen como colaboradores, organizadores conjuntos, circuitos anfitriones o agradecimientos en diferentes publicaciones. No implica que formen parte de Rey del Rondo.</p></div>
+    <div class="card"><h3>La Esencia · Culture Node Studio</h3><p class="muted">Aparece mencionada en el evento de enero como agradecimiento y en Supremacía Euskadi por facilitar la oportunidad de llevar la regional a Euskadi. Además, La Esencia realizó la grabación, edición y promoción del vídeo Gabri vs Obe.</p></div>
+
+    <div class="section-head"><div><div class="kicker">Territorio</div><h2>Área de actividad</h2></div></div>
+    <div class="mapbox"><iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.05%2C43.25%2C-2.85%2C43.38&layer=mapnik&marker=43.2965%2C-2.9857" title="Mapa de Bizkaia: Bilbao, Barakaldo y Portugalete"></iframe></div>
+    <p class="muted small">Núcleo de actividad visible: Barakaldo, Bilbao y Portugalete. Fuenlabrada aparece por la final nacional de Supremacía, no como sede local.</p>
+
+    <div class="section-head" id="fuentes"><div><div class="kicker">Trazabilidad</div><h2>Fuentes consultadas</h2><p>Enlaces para revisar y ampliar cada registro.</p></div></div>
+    <div class="card"><h3>Perfil y archivo</h3><ul class="source-list">
+      <li><a href="https://dailyrapp.com/users/reydelrondo" target="_blank" rel="noopener">Perfil Reydelrondo en Dailyrapp</a></li>
+      <li><a href="https://dailyrapp.com/users/reydelrondo/ultimas" target="_blank" rel="noopener">Histórico de últimas batallas</a></li>
+      <li><a href="https://dailyrapp.com/directorio" target="_blank" rel="noopener">Directorio de organizadores Dailyrapp</a></li>
+      <li><a href="https://www.youtube.com/watch?v=QXIP_Qa3jhQ" target="_blank" rel="noopener">GABRI vs OBE · YouTube</a></li>
+    </ul></div>
+    <div class="card"><h3>Estado de verificación</h3><ul class="source-list">
+      <li>AKA digital <b>reydelrondo</b>: confirmado en Dailyrapp.</li>
+      <li>20 batallas: cifra mostrada en el perfil consultado.</li>
+      <li>15 eventos: entradas visibles en la página de últimas batallas.</li>
+      <li>Rek como speaker/host: documentado en publicaciones de Supremacía.</li>
+      <li>REK912 = Rek: <b>pendiente de confirmar</b>.</li>
+      <li>Fundadores, año de fundación, contacto oficial y redes oficiales: pendientes de identificar.</li>
+    </ul></div>
+  </section>
+
+  <p class="muted small" style="margin-top:30px"><b>Más perfiles:</b><br><a href="esencia.html">La Esencia</a> · <a href="tapaiko.html">Tapaiko</a> · <a href="obe.html">OBE</a> · <a href="mdmai.html">MDMAI</a> · <a href="uppy.html">UPPY</a> · <a href="sinte.html">SINTE</a> · <a href="ceinos.html">CEINOS</a> · <a href="andy.html">ANDY</a> · <a href="abk.html">ABK</a> · <a href="noas.html">NOAS</a> · <a href="akazero.html">AKAZERO</a></p><div class="footer">LA ESENCIA · CULTURE NODE STUDIO<br>Perfil documental de Rey del Rondo · Fuentes públicas enlazadas · No oficial</div>
+</main>
+
+<nav class="bottomnav" aria-label="Navegación del perfil">
+  <button class="navitem active" data-tab="inicio" onclick="switchTab('inicio')"><span class="ico">⌂</span><span>Inicio</span></button>
+  <button class="navitem" data-tab="eventos" onclick="switchTab('eventos')"><span class="ico">▦</span><span>Eventos</span></button>
+  <button class="navitem plus" onclick="toggleMenu()"><span class="ico">＋</span><span>Más</span></button>
+  <button class="navitem" data-tab="equipo" onclick="switchTab('equipo')"><span class="ico">♟</span><span>Equipo</span></button>
+  <button class="navitem" data-tab="media" onclick="switchTab('media')"><span class="ico">▣</span><span>Media</span></button>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay" onclick="if(event.target===this)toggleMenu()">
+  <div class="plus-menu">
+    <h3>Explorar Rey del Rondo</h3>
+    <button onclick="switchTab('archivo');toggleMenu()">⌘ &nbsp; Historia y relaciones</button>
+    <button onclick="switchTab('eventos');toggleMenu()">▦ &nbsp; Archivo de eventos</button>
+    <button onclick="switchTab('equipo');toggleMenu()">♟ &nbsp; Participantes y equipo</button>
+    <button onclick="switchTab('media');toggleMenu()">▶ &nbsp; Vídeos y galería</button>
+    <button class="closemenu" onclick="toggleMenu()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('.navitem[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){document.getElementById('menuOverlay').classList.toggle('show')}
+async function sharePage(){
+  if(navigator.share){try{await navigator.share({title:'Rey del Rondo · La Esencia CNS',text:'Perfil documental de Rey del Rondo',url:location.href})}catch(e){}}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href);alert('Enlace copiado')}
+}
+</script>
+</body>
+</html>
